@@ -1,42 +1,41 @@
-<?php return array (
-  'root' => 
-  array (
-    'pretty_version' => '1.1.0',
-    'version' => '1.1.0.0',
-    'aliases' => 
-    array (
+<?php return array(
+    'root' => array(
+        'name' => 'gifty/plugin-woocommerce',
+        'pretty_version' => '2.0.0',
+        'version' => '2.0.0.0',
+        'reference' => '4e9265e05ad7de5b77a91e6ec6cd7508e7f243f0',
+        'type' => 'project',
+        'install_path' => __DIR__ . '/../../',
+        'aliases' => array(),
+        'dev' => false,
     ),
-    'reference' => '8766f23458a21870dc0f61c618711e2c440d799e',
-    'name' => 'gifty/plugin-woocommerce',
-  ),
-  'versions' => 
-  array (
-    'gifty/gifty-php' => 
-    array (
-      'pretty_version' => 'V1.0.4',
-      'version' => '1.0.4.0',
-      'aliases' => 
-      array (
-      ),
-      'reference' => 'ba881ecbf352bed7386acd26aac93334361e570a',
+    'versions' => array(
+        'gifty/gifty-php' => array(
+            'pretty_version' => 'V1.6.0',
+            'version' => '1.6.0.0',
+            'reference' => '4c18cf0fa9139f763561e9508c84f2c13a03644d',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../gifty/gifty-php',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'gifty/plugin-woocommerce' => array(
+            'pretty_version' => '2.0.0',
+            'version' => '2.0.0.0',
+            'reference' => '4e9265e05ad7de5b77a91e6ec6cd7508e7f243f0',
+            'type' => 'project',
+            'install_path' => __DIR__ . '/../../',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'psr/http-message' => array(
+            'pretty_version' => '1.1',
+            'version' => '1.1.0.0',
+            'reference' => 'cb6ce4845ce34a8ad9e68117c10ee90a29919eba',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../psr/http-message',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
     ),
-    'gifty/plugin-woocommerce' => 
-    array (
-      'pretty_version' => '1.1.0',
-      'version' => '1.1.0.0',
-      'aliases' => 
-      array (
-      ),
-      'reference' => '8766f23458a21870dc0f61c618711e2c440d799e',
-    ),
-    'psr/http-message' => 
-    array (
-      'pretty_version' => '1.0.1',
-      'version' => '1.0.1.0',
-      'aliases' => 
-      array (
-      ),
-      'reference' => 'f6561bf28d520154e4b0ec72be95418abe6d9363',
-    ),
-  ),
 );

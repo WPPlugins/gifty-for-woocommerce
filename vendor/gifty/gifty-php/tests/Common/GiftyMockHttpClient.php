@@ -9,7 +9,6 @@ use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\RequestOptions;
-use GuzzleHttp\Utils;
 use Psr\Http\Message\ResponseInterface;
 
 final class GiftyMockHttpClient implements GiftyHttpClientInterface
@@ -18,18 +17,22 @@ final class GiftyMockHttpClient implements GiftyHttpClientInterface
     /**
      * @var Client
      */
-    private $guzzleClient;
+    private Client $guzzleClient;
 
     /**
      * @var MockHandler
      */
-    public $mockHandler;
+    public MockHandler $mockHandler;
 
     /**
      * @inheritDoc
      */
-    public function __construct(string $endpoint, int $timeout = 10, int $connectionTimeout = 2, array $headers = [])
-    {
+    public function __construct(
+        string $endpoint = 'https://api.gifty.nl/v1',
+        int $timeout = 10,
+        int $connectionTimeout = 2,
+        array $headers = []
+    ) {
         $this->mockHandler = new MockHandler();
         $this->guzzleClient = new Client(
             [
@@ -48,7 +51,7 @@ final class GiftyMockHttpClient implements GiftyHttpClientInterface
      */
     public static function getClientName(): string
     {
-        $version = 'undefined';
+        $version = 0;
 
         if (defined('\GuzzleHttp\ClientInterface::MAJOR_VERSION')) {
             $version = constant('\GuzzleHttp\ClientInterface::MAJOR_VERSION');
@@ -56,7 +59,7 @@ final class GiftyMockHttpClient implements GiftyHttpClientInterface
             $version = constant('\GuzzleHttp\ClientInterface::VERSION');
         }
 
-        return sprintf('GuzzleHttp/%d', $version);
+        return sprintf('GuzzleHttp/%d', intval($version));
     }
 
     /**
@@ -64,6 +67,7 @@ final class GiftyMockHttpClient implements GiftyHttpClientInterface
      */
     public function setAccessToken(string $token): void
     {
+        /** @var array<string, array<string, string>> $configuration */
         $configuration = $this->guzzleClient->getConfig();
         $configuration[RequestOptions::HEADERS]['Authorization'] = 'Bearer ' . $token;
 
@@ -71,11 +75,7 @@ final class GiftyMockHttpClient implements GiftyHttpClientInterface
     }
 
     /**
-     * @param string $method
-     * @param string $path
-     * @param array<string, bool|int|string> $options
-     * @return ResponseInterface
-     * @throws ApiException
+     * @inheritDoc
      */
     public function request(string $method, string $path, array $options = []): ResponseInterface
     {

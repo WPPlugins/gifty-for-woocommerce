@@ -8,43 +8,56 @@ use Gifty\Client\HttpClient\GiftyHttpClient;
 use Gifty\Client\HttpClient\GiftyHttpClientInterface;
 use Gifty\Client\Services\GiftCardService;
 use Gifty\Client\Services\LocationService;
+use Gifty\Client\Services\PackageService;
+use Gifty\Client\Services\TransactionService;
 
 /**
  * Class GiftyClient
  * @package Gifty\Client
  * @property GiftCardService $giftCards
+ * @property TransactionService $transactions
  * @property LocationService $locations
+ * @property PackageService $packages
  */
 final class GiftyClient
 {
-    public const VERSION = '1.0.0';
+    public const VERSION = '1.6.0';
     private const USER_AGENT_FORMAT = 'Gifty/Gifty-PHP/%s/PHP/%s/%s';
 
     /**
      * @var string
      */
-    private $apiEndpoint = 'https://api.gifty.nl/v1/';
+    private string $apiEndpoint = 'https://api.gifty.nl/v1/';
+
+    /**
+     * @var array<string, string>
+     */
+    private array $apiHeaders = [];
 
     /**
      * @var GiftyHttpClientInterface
      */
-    private $httpClient;
+    private GiftyHttpClientInterface $httpClient;
 
     /**
      * @var ServiceFactory
      */
-    private $serviceFactory;
+    private ServiceFactory $serviceFactory;
 
     /**
      * GiftyClient constructor.
      * @param string $apiKey
-     * @param array<string, string> $options
+     * @param array<string, string|array<string, string>> $options
      * @param GiftyHttpClientInterface|null $httpClient
      */
-    public function __construct(string $apiKey, $options = [], ?GiftyHttpClientInterface $httpClient = null)
+    public function __construct(string $apiKey, array $options = [], ?GiftyHttpClientInterface $httpClient = null)
     {
-        if (isset($options['api_endpoint'])) {
+        if (isset($options['api_endpoint']) && is_string($options['api_endpoint'])) {
             $this->setApiEndpoint($options['api_endpoint']);
+        }
+
+        if (isset($options['api_headers']) && is_array($options['api_headers'])) {
+            $this->setApiHeaders($options['api_headers']);
         }
 
         $this->setHttpClient($httpClient);
@@ -53,12 +66,11 @@ final class GiftyClient
 
     /**
      * @param string $name
-     *
-     * @return mixed|null
+     * @return Services\AbstractService|null
      */
     public function __get(string $name)
     {
-        if (null === $this->serviceFactory) {
+        if (false === isset($this->serviceFactory)) {
             $this->serviceFactory = new ServiceFactory($this->httpClient);
         }
 
@@ -78,7 +90,7 @@ final class GiftyClient
 
     /**
      * Set the HTTP client to our default (Curl) or use the user
-     * specified client. This is useful for testing so we can use
+     * specified client. This is useful for testing, so we can use
      * the Guzzle Mock client.
      * @param GiftyHttpClientInterface|null $httpClient
      * @return GiftyClient
@@ -95,10 +107,13 @@ final class GiftyClient
             $this->apiEndpoint,
             10,
             2,
-            [
+            array_merge(
+                [
                 'User-Agent' => $this->getUserAgent(GiftyHttpClient::getClientName()),
                 'Accept' => 'application/json',
-            ]
+                ],
+                $this->apiHeaders,
+            )
         );
 
         return $this;
@@ -107,6 +122,16 @@ final class GiftyClient
     private function setApiEndpoint(string $endpoint): self
     {
         $this->apiEndpoint = $endpoint;
+
+        return $this;
+    }
+
+    /**
+     * @param array<string, string> $headers
+     */
+    private function setApiHeaders(array $headers): self
+    {
+        $this->apiHeaders = $headers;
 
         return $this;
     }

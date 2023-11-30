@@ -4,18 +4,28 @@ namespace Gifty\Client\Tests\Resources;
 
 use Gifty\Client\Exceptions\MissingParameterException;
 use Gifty\Client\Resources\GiftCard;
-use Gifty\Client\Tests\Common\TestHelper;
+use Gifty\Client\Tests\Common\GiftyMockHttpClient;
 use PHPUnit\Framework\TestCase;
 
 /**
  * @covers   \Gifty\Client\Resources\GiftCard
  * @covers   \Gifty\Client\Resources\AbstractResource
- * @uses     \Gifty\Client\Services\TransactionService
+ * @uses     \Gifty\Client\Services\GiftCardTransactionService
  * @uses     \Gifty\Client\Services\AbstractService
  */
 final class GiftCardTest extends TestCase
 {
-    use TestHelper;
+    /**
+     * @var GiftyMockHttpClient
+     */
+    protected $httpClient;
+
+    protected function setUp(): void
+    {
+        $this->httpClient = new GiftyMockHttpClient();
+
+        parent::setUp();
+    }
 
     /**
      * @dataProvider giftCardData
@@ -34,9 +44,12 @@ final class GiftCardTest extends TestCase
         $balance = $giftCard->getBalance();
         $currency = $giftCard->getCurrency();
         $promotional = $giftCard->getPromotional();
+        $packageId = $giftCard->getPackageId();
         $created_at = $giftCard->getCreatedAt();
+        $expires_at = $giftCard->getExpiresAt();
         $is_redeemable = $giftCard->isRedeemable();
         $is_issuable = $giftCard->isIssuable();
+        $is_extendable = $giftCard->isExtendable();
 
         // Assert
         $this->assertSame($expectedOutput['apiId'], $apiId);
@@ -44,9 +57,12 @@ final class GiftCardTest extends TestCase
         $this->assertSame($expectedOutput['balance'], $balance);
         $this->assertSame($expectedOutput['currency'], $currency);
         $this->assertSame($expectedOutput['promotional'], $promotional);
+        $this->assertSame($expectedOutput['package_id'], $packageId);
         $this->assertSame($expectedOutput['created_at'], $created_at);
+        $this->assertSame($expectedOutput['expires_at'], $expires_at);
         $this->assertSame($expectedOutput['is_redeemable'], $is_redeemable);
         $this->assertSame($expectedOutput['is_issuable'], $is_issuable);
+        $this->assertSame($expectedOutput['is_extendable'], $is_extendable);
     }
 
     public function testRequireCodeToBeProvided(): void
@@ -62,7 +78,7 @@ final class GiftCardTest extends TestCase
     }
 
     /**
-     * @return array<array>
+     * @return array<int, array<int, array<string, bool|int|string|null>>>
      */
     public function giftCardData(): array
     {
@@ -74,9 +90,12 @@ final class GiftCardTest extends TestCase
                     'balance' => 1250,
                     'currency' => 'EUR',
                     'promotional' => false,
+                    'package' => null,
                     'is_redeemable' => true,
                     'is_issuable' => false,
+                    'is_extendable' => false,
                     'created_at' => '2018-09-25T11:25:03+00:00',
+                    'expires_at' => '2027-09-15T12:42:42+00:00',
                 ],
                 [
                     'apiId' => 'giftcardCode',
@@ -84,9 +103,12 @@ final class GiftCardTest extends TestCase
                     'balance' => 1250,
                     'currency' => 'EUR',
                     'promotional' => false,
+                    'package_id' => null,
                     'is_redeemable' => true,
                     'is_issuable' => false,
+                    'is_extendable' => false,
                     'created_at' => '2018-09-25T11:25:03+00:00',
+                    'expires_at' => '2027-09-15T12:42:42+00:00',
                 ],
             ],
             [
@@ -96,9 +118,12 @@ final class GiftCardTest extends TestCase
                     'balance' => null,
                     'currency' => 'EUR',
                     'promotional' => true,
+                    'package' => 'gp_WxBZ9wp4ov6Da1d1rgjal6Dk',
                     'is_redeemable' => false,
                     'is_issuable' => true,
+                    'is_extendable' => true,
                     'created_at' => '2018-09-25T11:25:03+00:00',
+                    'expires_at' => '2027-09-15T12:42:42+00:00',
                 ],
                 [
                     'apiId' => 'giftcardCode',
@@ -106,9 +131,12 @@ final class GiftCardTest extends TestCase
                     'balance' => 0,
                     'currency' => 'EUR',
                     'promotional' => true,
+                    'package_id' => 'gp_WxBZ9wp4ov6Da1d1rgjal6Dk',
                     'is_redeemable' => false,
                     'is_issuable' => true,
+                    'is_extendable' => true,
                     'created_at' => '2018-09-25T11:25:03+00:00',
+                    'expires_at' => '2027-09-15T12:42:42+00:00',
                 ],
             ],
             [
@@ -122,9 +150,12 @@ final class GiftCardTest extends TestCase
                     'balance' => 0,
                     'currency' => null,
                     'promotional' => null,
+                    'package_id' => null,
                     'is_redeemable' => false,
                     'is_issuable' => false,
+                    'is_extendable' => false,
                     'created_at' => null,
+                    'expires_at' => null,
                 ],
             ],
         ];

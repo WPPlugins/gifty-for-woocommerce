@@ -6,20 +6,30 @@ use Gifty\Client\Exceptions\ApiException;
 use Gifty\Client\Resources\GiftCard;
 use Gifty\Client\Resources\Transaction;
 use Gifty\Client\Services\GiftCardService;
-use Gifty\Client\Tests\Common\TestHelper;
+use Gifty\Client\Tests\Common\GiftyMockHttpClient;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 
 /**
  * @covers \Gifty\Client\Services\GiftCardService
  * @covers \Gifty\Client\Services\AbstractService
- * @uses   \Gifty\Client\Services\TransactionService
+ * @uses   \Gifty\Client\Services\GiftCardTransactionService
  * @uses   \Gifty\Client\Resources\AbstractResource
  * @uses   \Gifty\Client\Resources\GiftCard
  */
 final class GiftCardServiceTest extends TestCase
 {
-    use TestHelper;
+    /**
+     * @var GiftyMockHttpClient
+     */
+    protected $httpClient;
+
+    protected function setUp(): void
+    {
+        $this->httpClient = new GiftyMockHttpClient();
+
+        parent::setUp();
+    }
 
     public function testGiftCardGet(): void
     {
@@ -109,6 +119,25 @@ final class GiftCardServiceTest extends TestCase
                 "amount" => 1250,
                 "currency" => "EUR",
                 "capture" => false
+            ]
+        );
+
+        // Assert
+        $this->assertInstanceOf(Transaction::class, $transaction);
+    }
+
+    public function testExtendGiftCard(): void
+    {
+        // Arrange
+        $transactionsData = (string)file_get_contents('./tests/Data/Transactions/Get.json');
+        $this->httpClient->mockHandler->append(new Response(200, [], $transactionsData));
+        $giftCardService = new GiftCardService($this->httpClient);
+
+        // Act
+        $transaction = $giftCardService->extend(
+            'giftCardCode',
+            [
+                "expires_at" => "2027-09-15T12:42:42+00:00"
             ]
         );
 
