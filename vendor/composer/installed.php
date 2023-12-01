@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'gifty/plugin-woocommerce',
-        'pretty_version' => '2.0.2',
-        'version' => '2.0.2.0',
-        'reference' => '06a4643b1a20b789685f6981ec9741e8d4d4418c',
+        'pretty_version' => '2.0.3',
+        'version' => '2.0.3.0',
+        'reference' => 'b71b171a4f94e4375d579fb4a53bbb13accd9881',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -20,9 +20,9 @@
             'dev_requirement' => false,
         ),
         'gifty/plugin-woocommerce' => array(
-            'pretty_version' => '2.0.2',
-            'version' => '2.0.2.0',
-            'reference' => '06a4643b1a20b789685f6981ec9741e8d4d4418c',
+            'pretty_version' => '2.0.3',
+            'version' => '2.0.3.0',
+            'reference' => 'b71b171a4f94e4375d579fb4a53bbb13accd9881',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
