@@ -2,17 +2,17 @@
     "packages": [
         {
             "name": "gifty/gifty-php",
-            "version": "V1.7.0",
-            "version_normalized": "1.7.0.0",
+            "version": "V1.7.1",
+            "version_normalized": "1.7.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/giftyhq/gifty-php.git",
-                "reference": "2a42106925a95c549a06f1ef2bdceaa81eb846fa"
+                "reference": "ea3de261bb998aa3648c613c1c7f5fe4b1f688de"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/giftyhq/gifty-php/zipball/2a42106925a95c549a06f1ef2bdceaa81eb846fa",
-                "reference": "2a42106925a95c549a06f1ef2bdceaa81eb846fa",
+                "url": "https://api.github.com/repos/giftyhq/gifty-php/zipball/ea3de261bb998aa3648c613c1c7f5fe4b1f688de",
+                "reference": "ea3de261bb998aa3648c613c1c7f5fe4b1f688de",
                 "shasum": ""
             },
             "require": {
@@ -28,7 +28,7 @@
                 "phpunit/phpunit": "^9.3",
                 "squizlabs/php_codesniffer": "^3.5"
             },
-            "time": "2023-12-01T16:07:08+00:00",
+            "time": "2023-12-01T17:06:45+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -54,7 +54,7 @@
             ],
             "support": {
                 "email": "info@gifty.nl",
-                "source": "https://github.com/giftyhq/gifty-php/tree/V1.7.0"
+                "source": "https://github.com/giftyhq/gifty-php/tree/V1.7.1"
             },
             "install-path": "../gifty/gifty-php"
         },
@@ -116,17 +116,17 @@
         },
         {
             "name": "woocommerce/action-scheduler",
-            "version": "3.7.1",
-            "version_normalized": "3.7.1.0",
+            "version": "3.7.4",
+            "version_normalized": "3.7.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/woocommerce/action-scheduler.git",
-                "reference": "bdaecb016e0358065a8bf76a41fdd60772cacaa5"
+                "reference": "5fb655253dc004bb7a6d840da807f0949aea8bcd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/woocommerce/action-scheduler/zipball/bdaecb016e0358065a8bf76a41fdd60772cacaa5",
-                "reference": "bdaecb016e0358065a8bf76a41fdd60772cacaa5",
+                "url": "https://api.github.com/repos/woocommerce/action-scheduler/zipball/5fb655253dc004bb7a6d840da807f0949aea8bcd",
+                "reference": "5fb655253dc004bb7a6d840da807f0949aea8bcd",
                 "shasum": ""
             },
             "require": {
@@ -138,7 +138,7 @@
                 "wp-cli/wp-cli": "~2.5.0",
                 "yoast/phpunit-polyfills": "^2.0"
             },
-            "time": "2023-12-13T21:52:55+00:00",
+            "time": "2024-04-05T14:42:07+00:00",
             "type": "wordpress-plugin",
             "extra": {
                 "scripts-description": {
@@ -156,7 +156,7 @@
             "homepage": "https://actionscheduler.org/",
             "support": {
                 "issues": "https://github.com/woocommerce/action-scheduler/issues",
-                "source": "https://github.com/woocommerce/action-scheduler/tree/3.7.1"
+                "source": "https://github.com/woocommerce/action-scheduler/tree/3.7.4"
             },
             "install-path": "../woocommerce/action-scheduler"
         }
