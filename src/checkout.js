@@ -52,39 +52,43 @@ import blockUI from 'jquery-blockui';
 
 		// Display a notice in the cart
 		displayCartNotice( message, type ) {
-			const messageType = type || 'success';
-
 			// Get the notices container (fallback to .woocommerce-notices-wrapper)
 			const noticesContainer =
 				document.getElementById( 'gifty_gift_card_notices_wrapper' ) ||
 				document.querySelector( '.woocommerce-notices-wrapper' );
 
-			// Remove existing notices
-			noticesContainer.innerHTML = '';
-
-			// Return if message is empty
-			if ( message === '' ) {
+			// A theme can leave it out
+			if ( ! noticesContainer ) {
 				return;
 			}
 
-			// Create a new notice element with close button
 			const noticeElement = document.createElement( 'div' );
-			noticeElement.classList.add( 'woocommerce-' + messageType );
-			noticeElement.innerHTML += message;
+			noticeElement.classList.add( 'woocommerce-' + type );
+			noticeElement.textContent = message;
 
-			// Append the notice to the notices container
-			noticesContainer.appendChild( noticeElement );
-
-			// Scroll to the notices container
+			// Replace existing notices
+			noticesContainer.replaceChildren( noticeElement );
 			noticesContainer.scrollIntoView();
 
-			// Hide the notices container after 8 seconds
-			setTimeout( () => {
-				noticesContainer.innerHTML = '';
-			}, 8000 );
+			// Hide the notice after 8 seconds
+			setTimeout( () => noticeElement.remove(), 8000 );
+		}
+
+		// Get the code without the characters that a customer can type in between, like dashes
+		getCode() {
+			return document
+				.getElementById( 'gifty_cart_code' )
+				.value.replace( /[^a-zA-Z0-9]/g, '' );
+		}
+
+		updateSubmitButton() {
+			document.getElementById( 'gifty_cart_submit' ).disabled =
+				this.getCode().length < 16;
 		}
 
 		handleGiftCardCodeInput( event ) {
+			this.updateSubmitButton();
+
 			// Handle form submission
 			if ( event.which === 13 ) {
 				event.preventDefault(); // Prevent the default form submit action
@@ -92,125 +96,72 @@ import blockUI from 'jquery-blockui';
 				// Trigger the click event on the submit button
 				$( '#gifty_cart_submit' ).click();
 			}
-
-			// Get input from #gifty_cart_code field
-			const codeInput =
-				document.getElementById( 'gifty_cart_code' ).value;
-
-			// Disable submit button if input is empty or < 16 characters
-			if ( codeInput.length < 16 ) {
-				document.getElementById( 'gifty_cart_submit' ).disabled = true;
-
-				return;
-			}
-
-			// Else, enable submit button
-			document.getElementById( 'gifty_cart_submit' ).disabled = false;
 		}
 
 		// Handle gift card submit
 		handleGiftCardSubmit( event ) {
 			event.preventDefault();
 
-			// Block the forms
-			this.block( $( 'div.cart_totals' ) );
-			this.block( $( 'div.woocommerce-checkout-review-order' ) );
-
-			// Get input from #gifty_cart_code field
-			const codeInput =
-				document.getElementById( 'gifty_cart_code' ).value;
-
-			// Filter out non-alphanumeric characters
-			const codeInputFiltered = codeInput.replace( /[^a-zA-Z0-9]/g, '' );
-
-			// Make API request to the AJAX handler to apply the gift card to the cart
-			const form = new FormData();
-			form.append( 'action', 'gifty_apply_gift_card' );
-			form.append( 'security', wc_params.apply_gift_card_nonce );
-			form.append( 'card_code', codeInputFiltered );
-
-			const request = new XMLHttpRequest();
-			request.open( 'POST', wc_params.ajax_url );
-			request.responseType = 'json';
-			request.send( form );
-
-			// Handle request response
-			request.onload = () => {
-				if (
-					request.status < 200 ||
-					request.status >= 300 ||
-					request.response?.success === false
-				) {
-					const errorMessage =
-						request.response?.data || request.response;
-
-					// Display error message
-					this.displayCartNotice( errorMessage, 'error' );
-
-					return;
+			this.sendRequest(
+				{
+					action: 'gifty_apply_gift_card',
+					security: gifty_checkout_params.apply_gift_card_nonce,
+					card_code: this.getCode(),
+				},
+				() => {
+					document.getElementById( 'gifty_cart_code' ).value = '';
+					this.updateSubmitButton();
 				}
-
-				// Empty the input
-				document.getElementById( 'gifty_cart_code' ).value = '';
-
-				// Refresh the totals on the cart page
-				$( document.body ).trigger( 'wc_update_cart' );
-
-				// Refresh the totals on the checkout page
-				$( document.body ).trigger( 'update_checkout', {
-					update_shipping_method: false,
-				} );
-
-				// Display success message
-				this.displayCartNotice( request.response?.data, 'message' );
-			};
-
-			request.onloadend = () => {
-				// Unblock the div.cart_totals form
-				this.unblock( $( 'div.cart_totals' ) );
-				this.unblock( $( 'div.woocommerce-checkout-review-order' ) );
-			};
+			);
 		}
 
 		// Handle gift card remove
 		handleGiftCardRemove( event ) {
-			// Block the div.cart_totals form
-			this.block( $( 'div.cart_totals' ) );
-			this.block( $( 'div.woocommerce-checkout-review-order' ) );
+			event.preventDefault();
 
-			// Get gift card code from data-gift-card-code attribute
-			const giftCardId = event.target.dataset.giftCardId;
+			this.sendRequest( {
+				action: 'gifty_remove_gift_card',
+				security: gifty_checkout_params.remove_gift_card_nonce,
+				card_id: event.currentTarget.dataset.giftCardId,
+			} );
+		}
 
-			// Make API request to the AJAX handler to remove the gift card from the cart
+		// Send a request to the AJAX handler, and show the result
+		sendRequest( data, onSuccess = () => {} ) {
+			const totals = [
+				$( 'div.cart_totals' ),
+				$( 'div.woocommerce-checkout-review-order' ),
+			];
 			const form = new FormData();
-			form.append( 'action', 'gifty_remove_gift_card' );
-			form.append( 'security', wc_params.remove_gift_card_nonce );
-			form.append( 'card_id', giftCardId );
-
 			const request = new XMLHttpRequest();
-			request.open( 'POST', wc_params.ajax_url );
-			request.responseType = 'json';
-			request.send( form );
 
-			// Handle request response
-			request.onload = () => {
-				if (
-					request.status < 200 ||
-					request.status >= 300 ||
-					request.response?.success === false
-				) {
-					const errorMessage =
-						request.response?.data || request.response;
+			Object.entries( data ).forEach( ( [ name, value ] ) =>
+				form.append( name, value )
+			);
+			totals.forEach( ( $node ) => this.block( $node ) );
 
-					// Display error message
-					this.displayCartNotice( errorMessage, 'error' );
+			// This also comes after an error of the network, without a response
+			request.onloadend = () => {
+				totals.forEach( ( $node ) => this.unblock( $node ) );
 
-					return;
+				if ( request.response?.success === true ) {
+					onSuccess();
 				}
 
-				// Display success message
-				this.displayCartNotice( request.response?.data, 'message' );
+				this.handleResponse( request );
+			};
 
+			request.open( 'POST', gifty_checkout_params.ajax_url );
+			request.responseType = 'json';
+			request.send( form );
+		}
+
+		handleResponse( request ) {
+			const isSuccessful = request.response?.success === true;
+
+			// An answer that can't be read, for example because PHP printed a message of another plugin before it, can also be
+			// about a gift card that is applied. The totals show that.
+			if ( isSuccessful || ! request.response ) {
 				// Refresh the totals on the cart page
 				$( document.body ).trigger( 'wc_update_cart' );
 
@@ -218,13 +169,12 @@ import blockUI from 'jquery-blockui';
 				$( document.body ).trigger( 'update_checkout', {
 					update_shipping_method: false,
 				} );
-			};
+			}
 
-			request.onloadend = () => {
-				// Unblock the div.cart_totals form
-				this.unblock( $( 'div.cart_totals' ) );
-				this.unblock( $( 'div.woocommerce-checkout-review-order' ) );
-			};
+			this.displayCartNotice(
+				request.response?.data || gifty_checkout_params.error_message,
+				isSuccessful ? 'message' : 'error'
+			);
 		}
 
 		/*

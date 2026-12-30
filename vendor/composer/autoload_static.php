@@ -4,14 +4,14 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit4bd6e4ecbe2bf9a9b01766481bea499b
+class ComposerStaticInitb5b957d42d227217c7e9c9a9687ad09c
 {
     public static $prefixLengthsPsr4 = array (
-        'P' => 
+        'P' =>
         array (
             'Psr\\Http\\Message\\' => 17,
         ),
-        'G' => 
+        'G' =>
         array (
             'Gifty\\WooCommerce\\' => 18,
             'Gifty\\Client\\' => 13,
@@ -19,15 +19,15 @@ class ComposerStaticInit4bd6e4ecbe2bf9a9b01766481bea499b
     );
 
     public static $prefixDirsPsr4 = array (
-        'Psr\\Http\\Message\\' => 
+        'Psr\\Http\\Message\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/http-message/src',
         ),
-        'Gifty\\WooCommerce\\' => 
+        'Gifty\\WooCommerce\\' =>
         array (
             0 => __DIR__ . '/../..' . '/inc',
         ),
-        'Gifty\\Client\\' => 
+        'Gifty\\Client\\' =>
         array (
             0 => __DIR__ . '/..' . '/gifty/gifty-php/src',
         ),
@@ -40,9 +40,9 @@ class ComposerStaticInit4bd6e4ecbe2bf9a9b01766481bea499b
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit4bd6e4ecbe2bf9a9b01766481bea499b::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit4bd6e4ecbe2bf9a9b01766481bea499b::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit4bd6e4ecbe2bf9a9b01766481bea499b::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInitb5b957d42d227217c7e9c9a9687ad09c::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInitb5b957d42d227217c7e9c9a9687ad09c::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInitb5b957d42d227217c7e9c9a9687ad09c::$classMap;
 
         }, null, ClassLoader::class);
     }

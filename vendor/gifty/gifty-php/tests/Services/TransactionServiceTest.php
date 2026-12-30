@@ -83,6 +83,23 @@ final class TransactionServiceTest extends TestCase
         $this->assertInstanceOf(Transaction::class, $transaction);
     }
 
+    public function testTransactionIdIsEncodedInPath(): void
+    {
+        // Arrange
+        $transactionsData = (string) file_get_contents('./tests/Data/Transactions/Get.json');
+        $response = new Response(200, [], $transactionsData);
+        $this->httpClient->mockHandler->append($response);
+
+        // Act
+        $transactionService = new TransactionService($this->httpClient);
+        $transactionService->get("transaction id/1");
+
+        // Assert
+        $request = $this->httpClient->mockHandler->getLastRequest();
+        $this->assertNotNull($request);
+        $this->assertSame('/transactions/transaction%20id%2F1', $request->getUri()->getPath());
+    }
+
     public function testTransactionGetNotFound(): void
     {
         // Arrange
@@ -124,6 +141,26 @@ final class TransactionServiceTest extends TestCase
         // Act
         $transactionService = new TransactionService($this->httpClient);
         $transaction = $transactionService->release('transactionId');
+
+        // Assert
+        $this->assertInstanceOf(Transaction::class, $transaction);
+    }
+
+    public function testRefundTransaction(): void
+    {
+        // Arrange
+        $transactionsData = (string) file_get_contents('./tests/Data/Transactions/Get.json');
+        $response = new Response(200, [], $transactionsData);
+        $this->httpClient->mockHandler->append($response);
+
+        // Act
+        $transactionService = new TransactionService($this->httpClient);
+        $transaction = $transactionService->refund('transactionId', [
+            'amount' => 1250,
+            'currency' => 'EUR',
+            'reason' => 'CUSTOMER_REQUEST',
+            'reason_description' => 'Customer returned one item from the order'
+        ]);
 
         // Assert
         $this->assertInstanceOf(Transaction::class, $transaction);

@@ -45,9 +45,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
                 <a href="#" class="gifty-gift-card-remove" data-gift-card-id="<?php
                 echo esc_attr( $gift_card->get_id() ); ?>"><?php
-                    _e( '[Remove]', 'woocommerce' ); ?></a>
+                    esc_html_e( '[Remove]', 'woocommerce' ); ?></a>
             </td>
         </tr>
     <?php
     endforeach; ?>
-</form>
+

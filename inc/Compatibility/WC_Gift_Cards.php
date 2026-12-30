@@ -4,11 +4,9 @@ declare( strict_types=1 );
 
 namespace Gifty\WooCommerce\Compatibility;
 
-use Gifty\Client\Exceptions\ApiException;
-use Gifty\Client\GiftyClient;
 use Gifty\Client\Resources\GiftCard;
-use Gifty\WooCommerce\GiftCardManager;
-use Gifty\WooCommerce\SessionGiftCard;
+use Gifty\WooCommerce\GiftCardApplier;
+use Gifty\WooCommerce\Hooks;
 use WP_Error;
 
 /**
@@ -18,16 +16,16 @@ use WP_Error;
  */
 class WC_Gift_Cards implements _CompatibilityInterface {
 
-    private GiftyClient $client;
+    private GiftCardApplier $gift_card_applier;
     private array $notices = [];
 
-    public function __construct( GiftyClient $client ) {
-        $this->client = $client;
+    public function __construct( GiftCardApplier $gift_card_applier ) {
+        $this->gift_card_applier = $gift_card_applier;
     }
 
     public function register_fix(): void {
         // Hook into the existing form
-        add_action( 'wc_ajax_apply_gift_card_to_session', [ $this, 'validate_gifty_gc' ], 1 );
+        Hooks::add_action( 'wc_ajax_apply_gift_card_to_session', [ $this, 'validate_gifty_gc' ], 1 );
 
         // Hide Gifty forms
         add_filter( 'gifty_wc_gc_form_visible_in_cart', '__return_false' );
@@ -35,59 +33,30 @@ class WC_Gift_Cards implements _CompatibilityInterface {
     }
 
     public function fix_should_be_activated(): bool {
-        if ( is_plugin_active( 'woocommerce-gift-cards/woocommerce-gift-cards.php' ) ) {
-            return true;
-        }
-
-        return false;
+        return class_exists( 'WC_Gift_Cards' );
     }
 
     public function validate_gifty_gc(): void {
-        // Check if the WC_GC class exists
-        if ( ! class_exists( 'WC_Gift_Cards' ) ) {
-            return;
-        }
-
         // Prepare data and check nonce
         check_ajax_referer( 'redeem-card', 'security' );
         $args = wc_clean( $_POST );
         $gift_card_code = GiftCard::cleanCode( $args['wc_gc_cart_code'] );
 
         // Check if the code is known to Gifty
-        $gift_card = $this->get_gift_card( $gift_card_code );
+        $gift_card = $this->gift_card_applier->find( $gift_card_code );
 
         if ( $gift_card instanceof WP_Error ) {
             return;
         }
 
-        $gift_card_manager = new GiftCardManager();
+        // Apply the gift card
+        $error = $this->gift_card_applier->apply( $gift_card, $gift_card_code );
 
-        // Check if this gift card code has already been applied
-        if ( $gift_card_manager->session_has_gift_card( $gift_card->getId() ) ) {
+        if ( $error !== null ) {
             $this->notices[] = [
-                'text' => __( 'This gift card has already been applied', 'gifty-woocommerce' ),
+                'text' => $error->get_error_message(),
                 'type' => 'error'
             ];
-        }
-
-        // Check if the gift card is valid
-        if ( ! $gift_card->isRedeemable() ) {
-            $this->notices[] = [
-                'text' => __( 'This gift card has no available balance', 'gifty-woocommerce' ),
-                'type' => 'error'
-            ];
-        }
-
-        // Add the new gift card to the session
-        if ( empty( $this->notices ) ) {
-            $gift_card_manager->upsert_gift_card_to_session(
-                new SessionGiftCard(
-                    $gift_card->getId(),
-                    $gift_card_code,
-                    (float) $gift_card->getBalance() / 100,
-                    0
-                )
-            );
         }
 
         $html = '';
@@ -126,17 +95,5 @@ class WC_Gift_Cards implements _CompatibilityInterface {
                 echo '<div class="woocommerce-' . esc_attr( $notice['type'] ) . '">' . wp_kses_post( $notice['text'] ) . '</div>';
             }
         }
-    }
-
-    private function get_gift_card( string $code ): WP_Error|GiftCard {
-        try {
-            $gift_card = $this->client
-                ->giftCards
-                ->get( $code );
-        } catch ( ApiException $e ) {
-            return new WP_Error( $e->getCode(), $e->getMessage() );
-        }
-
-        return $gift_card;
     }
 }

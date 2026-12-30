@@ -1,57 +1,62 @@
-# Gifty for WooCommerce plugin
-![Release](https://img.shields.io/github/v/release/giftyhq/plugin-woocommerce)
+# Gifty for WooCommerce
 [![CI](https://github.com/giftyhq/plugin-woocommerce/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/giftyhq/plugin-woocommerce/actions/workflows/ci.yml)
-![License](https://img.shields.io/github/license/giftyhq/plugin-woocommerce)
 
-## Overview
-Gifty for WooCommerce is a WordPress plugin that allows WooCommerce stores to accept Gifty gift cards as a payment method. Customers can easily apply their Gifty gift card codes at checkout.
+Accept your own gift cards—issued and managed with [Gifty](https://gifty.nl)—as a payment method in WooCommerce. Customers enter their gift card code on the classic cart or checkout page; if the balance does not cover the full order, they pay the remainder with any regular payment method.
 
-## Features
-- **Gift Card Acceptance**: Allows customers to pay for their orders using Gifty gift cards.
-- **Easy Integration**: Simple setup process that integrates smoothly with WooCommerce's checkout system.
-- **Developer Friendly**: Provides an API for developers to interact with the plugin programmatically.
+## Setup
+1. Install and activate the plugin in WordPress.
+2. Configure your Gifty API key under **WooCommerce → Settings → Integrations → Gifty**.
 
-## Installation
-1. **Download the Plugin**: Download the plugin from the WordPress plugin repository or directly through your WordPress admin panel.
-2. **Install and Activate**: Navigate to your WordPress admin panel, go to Plugins > Add New, upload the plugin files and activate the plugin.
-3. **Configuration**: Configure the plugin by navigating to WooCommerce > Settings > Integrations > Gifty.
+Requires PHP 8.1+, WordPress 6.2+, and WooCommerce 8.2+.
 
-## Usage
-Once installed and activated, customers will see an option to enter their Gifty gift card code during checkout. If the gift card covers the total cost of the order, no additional payment will be required. If the order total exceeds the gift card balance, customers can pay the remaining amount using the standard payment methods set up in your WooCommerce store.
+## Developer Integration
 
-## API Documentation
+### PHP API
+Retrieve gift card payments and refunds for reporting or accounting:
 
-### Overview
-The Gifty for WooCommerce API allows third-party plugins and themes to interact with the Gifty system. It provides methods for retrieving gift card data to be used in reporting and accounting processes.
-
-### Checking API Availability
-To ensure that the API is available in your environment, use the following code snippet:
 ```php
-if (class_exists('Gifty\WooCommerce\Shared\V1\Api')) {
-    // The API class is available for use
-} else {
-    // Handle the unavailability of the API class appropriately
-    error_log('The required Gifty API class is not available.');
+if ( class_exists( \Gifty\WooCommerce\Shared\V1\Api::class ) ) {
+    $api = new \Gifty\WooCommerce\Shared\V1\Api();
+
+    $gift_cards     = $api->get_gift_cards_applied_to_order( $order_id );
+    $total_paid     = $api->get_total_applied_gift_card_amount( $order_id );
+    $total_refunded = $api->get_total_refunded_gift_card_amount( $order_id );
 }
 ```
 
-### API Methods
+### WooCommerce REST API & Webhooks
+Orders expose a read-only `gift_cards` array (compatible with the WooCommerce Gift Cards format):
 
-*   **Get Gift Cards Applied to an Order**: Retrieve all gift cards applied to a specific order.
-*   **Get Total Applied Gift Card Amount**: Calculate the total amount paid with gift cards for an order.
-*   **Get Total Refunded Gift Card Amount**: Calculate the total amount refunded with gift cards for an order.
-
-### Example Usage
-```php
-$api = new Gifty\WooCommerce\Shared\V1\Api();
-$order_id = 123; // Example order ID
-$gift_cards = $api->get_gift_cards_applied_to_order($order_id);
-$total_paid = $api->get_total_applied_gift_card_amount($order_id);
-$total_refunded = $api->get_total_refunded_gift_card_amount($order_id);
+```json
+{
+  "total": "6.76",
+  "gift_cards": [
+    { "id": 0, "code": "XXXXXXXXXXXXABCD", "amount": 3.87 }
+  ]
+}
 ```
 
-## Support
-For support, questions, or more information, please visit our [support page](https://gifty.nl/contact).
+- Gift cards are payments, not discounts: order line items and VAT stay unchanged, and `total` is the remaining payable amount (`line items = total + gift_cards`).
+- `id` is always `0` and `code` is masked.
 
-## License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+### Order Items
+`$order->get_items( 'gift_card' )` returns in-memory gift card items exposing `get_code()`, `get_amount()`, and `get_name()`. These items are not persisted and are omitted when the WooCommerce Gift Cards plugin is active.
+
+## Development
+Integration tests run against real WordPress and WooCommerce installations with a mocked Gifty API:
+
+```bash
+composer install && npm ci
+bash bin/install-wp-tests.sh <db-name> <db-user> <db-pass>
+composer run-script test
+GIFTY_TESTS_ORDER_STORAGE=posts composer run-script test
+npm run test:unit
+```
+
+- Use a dedicated test database — the suite wipes it on every run.
+- Set `WC_VERSION=8.2.0` before `install-wp-tests.sh` to test against a specific WooCommerce version.
+- Register all WordPress/WooCommerce hooks through `Gifty\WooCommerce\Hooks` so unexpected errors stay isolated from regular checkouts (covered by `tests/test-isolation.php`).
+
+## Support & License
+- Support: [gifty.nl/contact](https://gifty.nl/contact)
+- License: [GPLv2 or later](https://www.gnu.org/licenses/gpl-2.0.html)

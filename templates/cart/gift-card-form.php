@@ -7,12 +7,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <div class="gifty_gift_card_block">
     <h4><?php
-        esc_html_e( apply_filters(
-                        'gifty_wc_gc_form_title',
-                        __( 'Have a gift card?', 'gifty-woocommerce' )
-                    ) ); ?></h4>
+        echo esc_html( apply_filters(
+                           'gifty_wc_gc_form_title',
+                           __( 'Have a gift card?', 'gifty-woocommerce' )
+                       ) ); ?></h4>
     <div class="gifty_gift_card_form">
-        <?php esc_html_e( apply_filters( 'gifty_wc_gc_form_before', null ) ); ?>
+        <?php echo esc_html( apply_filters( 'gifty_wc_gc_form_before', '' ) ); ?>
         <div id="gifty_gift_card_notices_wrapper" aria-live="assertive"></div>
         <?php
         woocommerce_form_field(
@@ -29,10 +29,10 @@ if ( ! defined( 'ABSPATH' ) ) {
                 class="button woocommerce-button<?php echo esc_attr( wc_wp_theme_get_element_class_name( 'button' ) ? ' ' . wc_wp_theme_get_element_class_name( 'button' ) : '' ); ?>"
                 disabled>
             <?php
-            esc_html_e( apply_filters(
-                            'gifty_wc_gc_form_buttom',
-                            __( 'Apply', 'gifty-woocommerce' )
-                        ) );
+            echo esc_html( apply_filters(
+                               'gifty_wc_gc_form_buttom',
+                               __( 'Apply', 'gifty-woocommerce' )
+                           ) );
             ?>
         </button>
     </div>

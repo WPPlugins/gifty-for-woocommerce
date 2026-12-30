@@ -1,11 +1,11 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Gifty for WooCommerce\n"
-"POT-Creation-Date: 2024-01-09 15:48+0100\n"
-"PO-Revision-Date: 2024-01-09 15:49+0100\n"
+"POT-Creation-Date: 2026-12-29 17:10+0100\n"
+"PO-Revision-Date: 2026-12-29 17:10+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: nl_NL\n"
+"Language: nl_NL_formal\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -15,272 +15,754 @@ msgstr ""
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: gifty-woocommerce.php\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
-"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
-"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-KeywordsList: "
+"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 "X-Poedit-SearchPathExcluded-1: vendor\n"
 
-#: gifty-woocommerce.php:136
+#. Plugin Name of the plugin/theme
+#: gifty-woocommerce.php
+msgid "Gifty for WooCommerce"
+msgstr "Gifty voor WooCommerce"
+
+#. Plugin URI of the plugin/theme
+#: gifty-woocommerce.php
+msgid "https://gifty.nl/en/integrations/woocommerce-gift-card-plugin"
+msgstr "https://gifty.nl/nl/koppelingen/cadeaubon-woocommerce"
+
+#. Description of the plugin/theme
+#: gifty-woocommerce.php
+msgid ""
+"WordPress plugin for accepting Gifty gift cards in your WooCommerce shop."
+msgstr ""
+"WordPress-plugin voor het accepteren van Gifty-cadeaubonnen in uw "
+"WooCommerce-webshop."
+
+#. Author of the plugin/theme
+#: gifty-woocommerce.php
+msgid "Gifty B.V."
+msgstr "Gifty B.V."
+
+#. Author URI of the plugin/theme
+#: gifty-woocommerce.php
+msgid "https://gifty.nl"
+msgstr "https://gifty.nl"
+
+#: gifty-woocommerce.php:144
 #, php-format
 msgid ""
 "Gifty for WooCommerce requires WooCommerce to be installed and active. You "
 "can download %s here."
 msgstr ""
-"Gifty voor WooCommerce vereist dat WooCommerce wordt geïnstalleerd en actief "
-"is. U kunt %s hier downloaden."
+"Voor Gifty voor WooCommerce moet WooCommerce geïnstalleerd en geactiveerd "
+"zijn. U kunt %s hier downloaden."
 
-#: gifty-woocommerce.php:146
+#: gifty-woocommerce.php:154
 msgid "Settings"
 msgstr "Instellingen"
 
-#: inc/Admin/WC_Gifty_Refunds.php:116
-#, php-format
+#: inc/Admin/OrderActions.php:96
+msgid "You are not allowed to change this order."
+msgstr "U mag deze bestelling niet wijzigen."
+
+#: inc/Admin/OrderActions.php:131
 msgid ""
-"Gift card %s has already been captured, so it cannot be refunded. Process "
-"this refund manually."
+"Gift cards checked again, but the order is still on hold. See the order "
+"notes for details."
 msgstr ""
-"Cadeaubon %s is al geboekt, dus kan niet worden terugbetaald. Verwerk deze "
-"terugbetaling handmatig."
+"De cadeaubonnen zijn opnieuw gecontroleerd, maar de bestelling staat nog in "
+"de wacht. Bekijk de bestelnotities voor meer informatie."
 
-#: inc/Admin/WC_Gifty_Refunds.php:129
-#, php-format
+#: inc/Admin/OrderActions.php:132
+msgid "Gift cards charged. The order is now being processed."
+msgstr "De cadeaubonnen zijn verzilverd en de bestelling wordt verwerkt."
+
+#: inc/Admin/OrderActions.php:144
 msgid ""
-"It is only supported to refund the full gift card payment at once. The "
-"refund should be %s."
+"Missing amount accepted, but the order is still on hold. See the order notes "
+"for details."
 msgstr ""
-"Het wordt alleen ondersteund om de volledige betaling van de cadeaubon in "
-"één keer terug te betalen. De terugbetaling moet %s zijn."
+"Het ontbrekende bedrag is geaccepteerd, maar de bestelling staat nog in de "
+"wacht. Bekijk de bestelnotities voor meer informatie."
 
-#: inc/Admin/WC_Gifty_Refunds.php:141
-#, php-format
-msgid "Gift card %s has already been captured, so it cannot be refunded."
-msgstr "Cadeaubon %s is al geboekt, dus kan niet worden terugbetaald."
+#: inc/Admin/OrderActions.php:145
+msgid "Missing amount accepted. The order is now being processed."
+msgstr ""
+"Het ontbrekende bedrag is geaccepteerd en de bestelling wordt verwerkt."
 
-#: inc/Admin/WC_Gifty_Refunds.php:149
-msgid "Invalid refund amount"
-msgstr "Ongeldig terugbetalingsbedrag"
+#: inc/Admin/OrderActions.php:166
+msgid "The refund is complete."
+msgstr "De terugbetaling is afgerond."
 
-#: inc/Admin/WC_Gifty_Refunds.php:187
-#, php-format
-msgid "Refunded %s to gift card %s."
-msgstr "Er is %s terugbetaald op cadeaubon %s."
+#: inc/Admin/OrderActions.php:171
+msgid "Gifty refused the refund. See the order notes for details."
+msgstr ""
+"Gifty heeft de terugbetaling geweigerd. Bekijk de bestelnotities voor meer "
+"informatie."
 
-#: inc/Admin/WC_Gifty_Refunds.php:264 inc/WC_Gifty_Order.php:457
-#, php-format
-msgid "Gifty: %s"
-msgstr "Gifty: %s"
+#: inc/Admin/OrderActions.php:172
+msgid "The refund is not complete yet. See the status below."
+msgstr "De terugbetaling is nog niet afgerond. Bekijk de status hieronder."
 
-#: inc/Compatibility/WC_Gift_Cards.php:68 inc/WC_Gifty_Cart.php:179
-#: inc/WC_Gifty_Cart.php:245
-msgid "This gift card has already been applied"
-msgstr "Deze cadeaubon is al toegepast"
+#: inc/Admin/OrderActions.php:196
+msgid "The order has changed in the meantime. Check the order and try again."
+msgstr ""
+"Deze bestelling is intussen gewijzigd. Controleer de bestelling en probeer "
+"het opnieuw."
 
-#: inc/Compatibility/WC_Gift_Cards.php:76 inc/WC_Gifty_Cart.php:186
-#: inc/WC_Gifty_Cart.php:252
-msgid "This gift card has no available balance"
-msgstr "Deze cadeaubon heeft geen saldo meer"
+#: inc/Admin/OrderSearch.php:53
+msgid "Gifty transaction ID"
+msgstr "Gifty-transactie-ID"
 
-#: inc/WC_Gifty_Cart.php:202 inc/WC_Gifty_Cart.php:268
-msgid "Gift card applied successfully"
-msgstr "Cadeaubon succesvol toegepast"
-
-#: inc/WC_Gifty_Cart.php:210 inc/WC_Gifty_Cart.php:275
-msgid "Invalid security token sent"
-msgstr "Ongeldig beveiligingstoken verzonden"
-
-#: inc/WC_Gifty_Cart.php:215
-msgid "Unable to apply gift card, session not found"
-msgstr "Cadeaubon kan niet worden toegepast, sessie niet gevonden"
-
-#: inc/WC_Gifty_Cart.php:224
-msgid "Please enter a valid gift card code"
-msgstr "Voer een geldige cadeauboncode in"
-
-#: inc/WC_Gifty_Cart.php:236
-msgid "This gift card does not exist"
-msgstr "Deze cadeaubon bestaat niet"
-
-#: inc/WC_Gifty_Cart.php:280
-msgid "Unable to remove gift card, session not found"
-msgstr "Kan cadeaubon niet verwijderen, sessie niet gevonden"
-
-#: inc/WC_Gifty_Cart.php:291
-msgid "Gift card removed successfully"
-msgstr "Cadeaubon succesvol verwijderd"
-
-#: inc/WC_Gifty_Order.php:86
+#: inc/Admin/PaymentNotices.php:99
 msgid ""
-"The balance of one or more gift cards has changed, please review the gift "
+"Gifty does not accept the API key for your shop. Customers can't use gift "
+"cards, and gift card orders will stay on hold until you update the key."
+msgstr ""
+"Gifty accepteert de API-sleutel van uw webshop niet. Klanten kunnen geen "
+"cadeaubonnen gebruiken en bestellingen met een cadeaubon blijven in de wacht "
+"staan totdat u de sleutel bijwerkt."
+
+#: inc/Admin/PaymentNotices.php:101
+msgid "Change the API key"
+msgstr "API-sleutel wijzigen"
+
+#: inc/Admin/PaymentNotices.php
+msgid ""
+"Your orders could not be updated for the new version of the plugin. "
+"Customers can't use gift cards, and gift card orders can't be completed. The "
+"plugin tries again every 10 minutes. If this message stays, check the "
+"WooCommerce logs or contact Gifty."
+msgstr ""
+"Uw bestellingen konden niet worden bijgewerkt voor de nieuwe versie van de "
+"plugin. Klanten kunnen geen cadeaubonnen gebruiken en bestellingen met een "
+"cadeaubon kunnen niet worden afgerond. De plugin probeert het elke 10 "
+"minuten opnieuw. Blijft deze melding staan, bekijk dan de logboeken van "
+"WooCommerce of neem contact op met Gifty."
+
+#: inc/Admin/PaymentNotices.php
+msgid "View the logs"
+msgstr "Logboeken bekijken"
+
+#: inc/Admin/PaymentNotices.php:107
+msgid ""
+"Your orders are being updated for the new version of the plugin. Customers "
+"can't use gift cards until this finishes (usually less than a minute)."
+msgstr ""
+"Uw bestellingen worden bijgewerkt voor de nieuwe versie van de plugin. "
+"Klanten kunnen geen cadeaubonnen gebruiken totdat dit klaar is (meestal "
+"duurt dit minder dan een minuut)."
+
+#: inc/Admin/PaymentNotices.php:115
+msgid ""
+"The gift cards on these orders have not been charged. Open an order for next "
+"steps:"
+msgstr ""
+"De cadeaubonnen van deze bestellingen zijn niet verzilverd. Open een "
+"bestelling om te zien wat u moet doen:"
+
+#: inc/Admin/PaymentNotices.php:123
+msgid ""
+"A gift card refund is still unfinished for these orders. Open an order for "
+"next steps:"
+msgstr ""
+"Voor deze bestellingen is een terugbetaling op een cadeaubon nog niet "
+"afgerond. Open een bestelling om te zien wat u moet doen:"
+
+#. translators: 1: amount, 2: gift card codes, masked
+#: inc/Admin/PaymentNotices.php:147
+#, php-format
+msgid ""
+"This order is not fully paid: %1$s is missing because gift card %2$s could "
+"not be charged. Do not ship the order yet."
+msgstr ""
+"Deze bestelling is niet volledig betaald: er ontbreekt %1$s omdat cadeaubon "
+"%2$s niet kon worden verzilverd. Verzend de bestelling nog niet."
+
+#: inc/Admin/PaymentNotices.php:151
+msgid ""
+"If the customer paid the missing amount another way, you can continue "
+"processing this order. Otherwise, refund the remaining payment and cancel "
+"the order."
+msgstr ""
+"Heeft de klant het ontbrekende bedrag op een andere manier betaald? Dan kunt "
+"u de bestelling alsnog doorzetten. Betaal anders het overige bedrag terug en "
+"annuleer de bestelling."
+
+#. translators: %s: amount
+#: inc/Admin/PaymentNotices.php:155
+#, php-format
+msgid "Continue without %s"
+msgstr "Doorgaan zonder %s"
+
+#. translators: %s: amount
+#: inc/Admin/PaymentNotices.php:157
+#, php-format
+msgid "Do you want to continue processing this order without the missing %s?"
+msgstr ""
+"Weet u zeker dat u deze bestelling wilt doorzetten zonder de ontbrekende %s?"
+
+#: inc/Admin/PaymentNotices.php:171
+msgid ""
+"The gift card for this order has not been charged yet, and we will not retry "
+"automatically. Do not ship the order yet."
+msgstr ""
+"De cadeaubon van deze bestelling is nog niet verzilverd en wordt niet "
+"automatisch opnieuw geprobeerd. Verzend de bestelling nog niet."
+
+#: inc/Admin/PaymentNotices.php:165
+msgid ""
+"The gift card for this order could not be charged yet. We will retry "
+"automatically and process the order once it succeeds. Do not ship the order "
+"yet."
+msgstr ""
+"De cadeaubon van deze bestelling kon nog niet worden verzilverd. We proberen "
+"dit automatisch opnieuw, waarna de bestelling wordt verwerkt. Verzend de "
+"bestelling nog niet."
+
+#: inc/Admin/PaymentNotices.php:166
+#: templates/admin/order/gift-card-refund-status.php:43
+msgid "Try again"
+msgstr "Opnieuw proberen"
+
+#: inc/Admin/WC_Gifty_Refunds.php:142
+msgid "This page is outdated. Refresh the page and try again."
+msgstr ""
+"Deze pagina is niet meer actueel. Vernieuw de pagina en probeer het opnieuw."
+
+#: inc/Admin/WC_Gifty_Refunds.php:203
+msgid "refunded"
+msgstr "terugbetaald"
+
+#: inc/Admin/WC_Gifty_Refunds.php:204
+msgid "refused by Gifty"
+msgstr "geweigerd door Gifty"
+
+#: inc/Admin/WC_Gifty_Refunds.php:206
+msgid "not finished"
+msgstr "niet afgerond"
+
+#: inc/Admin/WC_Gifty_Refunds.php:207
+msgid "retrying automatically"
+msgstr "wordt automatisch opnieuw geprobeerd"
+
+#. translators: 1: gift card code, masked, 2: amount, 3: status
+#: inc/Admin/WC_Gifty_Refunds.php:232
+#, php-format
+msgid "Gift card %1$s, %2$s: %3$s."
+msgstr "Cadeaubon %1$s, %2$s: %3$s."
+
+#: inc/Admin/WC_Gifty_Refunds.php:247
+msgid ""
+"Order items and stock have not been updated yet. Select them again when you "
+"refund the remaining amount."
+msgstr ""
+"De bestelregels en voorraad zijn nog niet aangepast. Selecteer ze opnieuw "
+"wanneer u het resterende bedrag terugbetaalt."
+
+#: inc/Admin/WC_Gifty_Refunds.php:249
+msgid "You can start a new gift card refund once this one is complete."
+msgstr ""
+"U kunt pas een nieuwe terugbetaling op cadeaubonnen starten zodra deze is "
+"afgerond."
+
+#: inc/Checkout.php:421
+msgid "Your cart has changed. Please try again."
+msgstr "Uw winkelwagen is gewijzigd. Probeer het opnieuw."
+
+#: inc/Checkout.php:521
+msgid ""
+"The balance of one or more gift cards has changed. Please review your gift "
 "cards before placing the order."
 msgstr ""
-"Het saldo van een of meer cadeaubonnen is gewijzigd, controleer de "
+"Het saldo van een of meer cadeaubonnen is gewijzigd. Controleer uw "
 "cadeaubonnen voordat u de bestelling plaatst."
 
-#: inc/WC_Gifty_Order.php:147
-#, php-format
-msgid "Gift card %s redeemed for %s (%s)"
-msgstr "Cadeaubon %s ingewisseld voor %s (%s)"
+#: inc/Checkout.php:527
+msgid ""
+"The balance of one or more gift cards has changed. Please refresh the page "
+"to see the updated total."
+msgstr ""
+"Het saldo van een of meer cadeaubonnen is gewijzigd. Vernieuw de pagina om "
+"het nieuwe totaal te zien."
 
-#: inc/WC_Gifty_Order.php:159
+#. translators: %s: error message
+#: inc/Checkout.php:647
 #, php-format
-msgid "Error while redeeming gift cards. Error: %s"
-msgstr "Fout bij het inwisselen van cadeaubonnen. Fout: %s"
+msgid "Could not reserve gift cards: %s"
+msgstr "Cadeaubon reserveren mislukt: %s"
 
-#: inc/WC_Gifty_Order.php:177 inc/WC_Gifty_Order.php:244
+#: inc/Checkout.php:665
+msgid ""
+"Your gift card is no longer reserved for this order. Please place a new "
+"order."
+msgstr ""
+"Uw cadeaubon is niet meer gereserveerd voor deze bestelling. Plaats een "
+"nieuwe bestelling."
+
+#: inc/Checkout.php:675
+msgid ""
+"This gift card is no longer linked to your order. Please place a new order."
+msgstr ""
+"Deze cadeaubon hoort niet meer bij uw bestelling. Plaats een nieuwe "
+"bestelling."
+
+#: inc/Checkout.php:679
+msgid "We already received a payment for this order. Please contact us."
+msgstr ""
+"We hebben al een betaling ontvangen voor deze bestelling. Neem contact met "
+"ons op."
+
+#: inc/Checkout.php:795 inc/GiftCardApplier.php:41
+msgid "We couldn't check your gift card right now. Please try again shortly."
+msgstr ""
+"We kunnen uw cadeaubon nu even niet controleren. Probeer het zo nog eens."
+
+#: inc/Checkout.php:799 inc/GiftCardApplier.php:55
+msgid "Too many attempts. Please try again in a few minutes."
+msgstr "Te veel pogingen. Probeer het over een paar minuten opnieuw."
+
+#: inc/GiftCardApplier.php:48
+msgid "This gift card does not exist."
+msgstr "Deze cadeaubon bestaat niet."
+
+#. translators: %s: currency code
+#: inc/GiftCardApplier.php:89
 #, php-format
-msgid "Gift card %s released for %s (%s)"
-msgstr "Cadeaubon %s vrijgegeven voor %s (%s)"
+msgid "This gift card can only be used for payments in %s."
+msgstr "Deze cadeaubon kan alleen worden gebruikt voor betalingen in %s."
 
-#: inc/WC_Gifty_Order.php:188 inc/WC_Gifty_Order.php:255
-#, php-format
-msgid "Gift card %s could not be released for %s (%s). Error: "
-msgstr "Cadeaubon %s kon niet worden vrijgegeven voor  %s (%s). Fout: "
+#: inc/GiftCardApplier.php:96
+msgid "This gift card has already been applied."
+msgstr "Deze cadeaubon is al toegepast."
 
-#: inc/WC_Gifty_Order.php:283
-#, php-format
-msgid "Gift card %s was already released for %s (%s). Payment not applied."
-msgstr "Cadeaubon %s is al vrijgegeven voor %s (%s). Betaling niet toegepast."
+#: inc/GiftCardApplier.php:100
+msgid "This gift card has no available balance."
+msgstr "Deze cadeaubon heeft geen saldo meer."
 
-#: inc/WC_Gifty_Order.php:309
-#, php-format
-msgid "Gift card %s captured for %s (%s)"
-msgstr "Cadeaubon %s geboekt voor %s (%s)"
+#: inc/GiftCardManager.php:213
+msgid "Your gift card was removed from your cart. Please enter the code again."
+msgstr "Uw cadeaubon is uit uw winkelwagen gehaald. Voer de code opnieuw in."
 
-#: inc/WC_Gifty_Order.php:320
-#, php-format
-msgid "Gift card %s could not be captured for %s (%s). Error: "
-msgstr "Cadeaubon %s kon niet worden geboekt voor %s (%s). Fout: "
+#: inc/Migration/Migrator.php
+msgid ""
+"The gift cards on this order could not be migrated to the new plugin "
+"version. Please check this order in Gifty before you complete it."
+msgstr ""
+"De cadeaubonnen van deze bestelling konden niet worden overgezet naar de "
+"nieuwe versie van de plugin. Controleer deze bestelling in Gifty voordat u "
+"de bestelling afrondt."
 
-#: inc/WC_Gifty_Order.php:380 templates/admin/order/gift-card-payment.php:59
+#: inc/OrderItemGiftCard.php:36 inc/WC_Gifty_Order.php:78
+#: templates/admin/order/gift-card-payment.php:55
+#: templates/admin/order/gift-card-refund-status.php:29
 #: templates/admin/order/gift-card-totals.php:21
 #: templates/cart/gift-card-totals.php:36
 #: templates/cart/gift-card-totals.php:42
 msgid "Gift Card"
 msgstr "Cadeaubon"
 
-#: inc/WC_Integration_Gifty.php:33
+#: inc/OrderLock.php:35
+msgid "This order is currently being updated. Wait a moment and try again."
+msgstr ""
+"Deze bestelling wordt al bijgewerkt. Wacht even en probeer het opnieuw."
+
+#. translators: %s: message
+#: inc/OrderNotes.php:41
+#, php-format
+msgid "Gifty: %s"
+msgstr "Gifty: %s"
+
+#. translators: 1: gift card code, masked, 2: amount, 3: transaction ID
+#: inc/OrderTasks.php:199
+#, php-format
+msgid ""
+"Gift card %1$s was charged %2$s (%3$s). This is not refunded automatically—"
+"use the Gifty refund button if you want to return the balance to the "
+"customer."
+msgstr ""
+"Cadeaubon %1$s is verzilverd voor %2$s (%3$s). Dit bedrag wordt niet "
+"automatisch terugbetaald; gebruik de Gifty-terugbetaalknop als de klant het "
+"saldo terug moet krijgen."
+
+#: inc/OrderTasks.php:205
+msgid ""
+"The gift card was not released because this order was previously paid. "
+"Refund the gift card on this page if the order will not be fulfilled."
+msgstr ""
+"De cadeaubon is niet vrijgegeven omdat deze bestelling eerder is betaald. "
+"Betaal de cadeaubon op deze pagina terug als de bestelling niet wordt "
+"geleverd."
+
+#. translators: 1: gift card code, masked, 2: amount, 3: transaction ID
+#: inc/OrderTasks.php:220
+#, php-format
+msgid ""
+"Gift card %1$s was already released for %2$s (%3$s). Payment not applied."
+msgstr ""
+"Cadeaubon %1$s is al vrijgegeven voor %2$s (%3$s). Betaling niet toegepast."
+
+#: inc/Payment.php:323
+msgid ""
+"The order has changed in the meantime. Check the missing amount and try "
+"again."
+msgstr ""
+"Deze bestelling is intussen gewijzigd. Controleer het ontbrekende bedrag en "
+"probeer het opnieuw."
+
+#. translators: 1: name of the employee, 2: amount, 3: gift card codes, masked
+#: inc/Payment.php:366
+#, php-format
+msgid ""
+"%1$s continued this order without the missing gift card amount of %2$s "
+"(%3$s)."
+msgstr ""
+"%1$s heeft de bestelling doorgezet zonder het ontbrekende cadeaubonbedrag "
+"van %2$s (%3$s)."
+
+#: inc/Payment.php:463
+msgid "An unexpected error occurred. Check the WooCommerce logs for details."
+msgstr ""
+"Er is een onverwachte fout opgetreden. Bekijk de WooCommerce-logboeken voor "
+"meer informatie."
+
+#: inc/Payment.php:716
+msgid ""
+"The customer changed the cart or the gift cards after this order was placed"
+msgstr ""
+"De klant heeft de winkelwagen of de cadeaubonnen gewijzigd nadat deze "
+"bestelling was geplaatst"
+
+#: inc/Payment.php:717 inc/Reservation.php:372
+msgid "The gift card was refunded"
+msgstr "De cadeaubon is terugbetaald"
+
+#: inc/Payment.php:718 inc/Reservation.php:619
+msgid "The gift card is no longer reserved"
+msgstr "De cadeaubon is niet meer gereserveerd"
+
+#. translators: 1: amount, 2: gift card codes, masked, 3: reason
+#: inc/PaymentHold.php:44
+#, php-format
+msgid ""
+"Payment received, but %1$s from gift card %2$s is missing. Contact the "
+"customer before fulfilling this order. Reason: %3$s"
+msgstr ""
+"Betaling ontvangen, maar er ontbreekt %1$s van cadeaubon %2$s. Neem contact "
+"op met de klant voordat u deze bestelling verwerkt. Reden: %3$s"
+
+#. translators: %s: error message
+#: inc/PaymentHold.php:59
+#, php-format
+msgid ""
+"Payment received, but the gift card could not be charged right now. We will "
+"retry automatically and process the order once it succeeds. Reason: %s"
+msgstr ""
+"Betaling ontvangen, maar de cadeaubon kon nu niet worden verzilverd. We "
+"proberen dit automatisch opnieuw, waarna de bestelling wordt verwerkt. "
+"Reden: %s"
+
+#. translators: 1: amount on the gift cards, 2: amount of the order
+#: inc/PaymentHold.php:76
+#, php-format
+msgid ""
+"The gift cards on this order pay %1$s, but the order is only %2$s after it "
+"was changed. Gifty can only charge the full gift card amount. Add the "
+"removed items again, recalculate the order and refund those items once the "
+"order is processed. Or cancel this order so the customer can place a new one."
+msgstr ""
+"De cadeaubonnen van deze bestelling dekken %1$s, maar na de wijziging "
+"bedraagt de bestelling nog maar %2$s. Gifty kan alleen het volledige "
+"cadeaubonbedrag verzilveren. Voeg de verwijderde artikelen weer toe, "
+"herbereken de bestelling en betaal die artikelen terug zodra de bestelling "
+"is verwerkt. Of annuleer deze bestelling, zodat de klant een nieuwe kan "
+"plaatsen."
+
+#: inc/PaymentHold.php:89
+msgid ""
+"Payment received, but the gift card could not be charged. Update the order "
+"status later to retry, and check the WooCommerce logs for details."
+msgstr ""
+"Betaling ontvangen, maar de cadeaubon kon niet worden verzilverd. Wijzig de "
+"bestelstatus later om het opnieuw te proberen en bekijk de WooCommerce-"
+"logboeken voor meer informatie."
+
+#. translators: %s: amount
+#: inc/RefundProcessor.php:73
+#, php-format
+msgid ""
+"Another Gifty refund of %s is already in progress for this order. Refresh "
+"the page to see its status."
+msgstr ""
+"Er loopt al een Gifty-terugbetaling van %s voor deze bestelling. Vernieuw de "
+"pagina om de status te bekijken."
+
+#: inc/RefundProcessor.php:166
+msgid "The connection was interrupted."
+msgstr "De verbinding werd onderbroken."
+
+#. translators: %s: amount
+#: inc/RefundProcessor.php:197
+#, php-format
+msgid "Enter an amount greater than zero and no more than %s."
+msgstr "Vul een bedrag in hoger dan 0 en maximaal %s."
+
+#. translators: 1: gift card code, masked, 2: amount
+#: inc/RefundProcessor.php:217
+#, php-format
+msgid ""
+"This order has not been paid yet, so gift card %1$s can only be released in "
+"full (%2$s)."
+msgstr ""
+"Deze bestelling is nog niet betaald. U kunt cadeaubon %1$s daarom alleen "
+"voor het volledige bedrag (%2$s) vrijgeven."
+
+#. translators: 1: amount, 2: gift card code, masked, 3: transaction ID
+#: inc/RefundProcessor.php:397
+#, php-format
+msgid "Refunded %1$s to gift card %2$s (%3$s)"
+msgstr "Er is %1$s terugbetaald op cadeaubon %2$s (%3$s)"
+
+#. translators: 1: amount, 2: gift card code, masked, 3: error message
+#: inc/RefundProcessor.php:416
+#, php-format
+msgid "Could not refund %1$s to gift card %2$s: %3$s"
+msgstr "Terugbetaling van %1$s op cadeaubon %2$s mislukt: %3$s"
+
+#. translators: %s: error message
+#: inc/RefundProcessor.php:472
+#, php-format
+msgid ""
+"The gift card was refunded, but WooCommerce could not finish creating the "
+"refund. Check this order's refunds and stock, and do not refund the gift "
+"card again. Error: %s"
+msgstr ""
+"Het bedrag is terugbetaald op de cadeaubon, maar WooCommerce kon de "
+"terugbetaling niet afronden. Controleer de terugbetalingen en voorraad van "
+"deze bestelling en betaal de cadeaubon niet opnieuw terug. Fout: %s"
+
+#. translators: 1: amount, 2: error message
+#: inc/RefundProcessor.php:505
+#, php-format
+msgid ""
+"Could not finish the %1$s gift card refund. Try again on this page—do not "
+"refund it manually in Gifty. Error: %2$s"
+msgstr ""
+"De terugbetaling van %1$s op cadeaubonnen kon niet worden afgerond. Probeer "
+"het opnieuw op deze pagina en betaal het bedrag niet handmatig terug in "
+"Gifty. Fout: %2$s"
+
+#. translators: 1: gift card code, masked, 2: amount, 3: transaction ID
+#: inc/Reservation.php:353
+#, php-format
+msgid ""
+"Gift card %1$s could not be released for %2$s (%3$s). Check the gift card in "
+"Gifty."
+msgstr ""
+"Cadeaubon %1$s kon niet worden vrijgegeven voor %2$s (%3$s). Controleer de "
+"cadeaubon in Gifty."
+
+#: inc/Reservation.php:393
+msgid ""
+"The reservation was released and the gift card code is no longer stored."
+msgstr "De reservering is vrijgegeven en de cadeauboncode wordt niet bewaard."
+
+#: inc/Reservation.php:509
+msgid "Could not yet confirm whether the gift card is reserved."
+msgstr "Het is nog niet zeker of de cadeaubon is gereserveerd."
+
+#. translators: 1: gift card code, masked, 2: amount, 3: transaction ID
+#: inc/Reservation.php:547
+#, php-format
+msgid "Gift card %1$s reserved for %2$s (%3$s)"
+msgstr "Cadeaubon %1$s gereserveerd voor %2$s (%3$s)"
+
+#. translators: 1: gift card code, masked, 2: amount, 3: transaction ID
+#: inc/Reservation.php:568
+#, php-format
+msgid "Gift card %1$s captured for %2$s (%3$s)"
+msgstr "Cadeaubon %1$s verzilverd voor %2$s (%3$s)"
+
+#. translators: 1: gift card code, masked, 2: amount, 3: transaction ID
+#: inc/Reservation.php:587
+#, php-format
+msgid "Gift card %1$s released for %2$s (%3$s)"
+msgstr "Cadeaubon %1$s vrijgegeven voor %2$s (%3$s)"
+
+#: inc/WC_Gifty_Cart.php:165 inc/WC_Gifty_Cart.php:209
+msgid "Gift card applied."
+msgstr "Cadeaubon toegepast."
+
+#: inc/WC_Gifty_Cart.php:179 inc/WC_Gifty_Cart.php:215
+msgid "Your session has expired. Please refresh the page and try again."
+msgstr "Uw sessie is verlopen. Vernieuw de pagina en probeer het opnieuw."
+
+#: inc/WC_Gifty_Cart.php:183 inc/WC_Gifty_Cart.php:219
+msgid "Your cart session has expired. Please refresh the page and try again."
+msgstr ""
+"Uw winkelwagensessie is verlopen. Vernieuw de pagina en probeer het opnieuw."
+
+#: inc/WC_Gifty_Cart.php:190
+msgid "Please enter a valid gift card code."
+msgstr "Voer een geldige cadeauboncode in."
+
+#: inc/WC_Gifty_Cart.php:234
+msgid "Gift card removed."
+msgstr "Cadeaubon verwijderd."
+
+#: inc/WC_Gifty_Order.php:129
+msgid "Not reserved"
+msgstr "Niet gereserveerd"
+
+#: inc/WC_Gifty_Order.php:130
+msgid "Reserved, not charged yet"
+msgstr "Gereserveerd, nog niet verzilverd"
+
+#: inc/WC_Gifty_Order.php:131
+msgid "Released, not charged"
+msgstr "Vrijgegeven, niet verzilverd"
+
+#: inc/WC_Gifty_Order.php:132
+msgid "Not charged, the order continued without this amount"
+msgstr "Niet verzilverd, bestelling zonder dit bedrag doorgezet"
+
+#: inc/WC_Integration_Gifty.php:31
 msgid "Gifty"
 msgstr "Gifty"
 
-#: inc/WC_Integration_Gifty.php:34
+#: inc/WC_Integration_Gifty.php:32
 msgid "Accept Gifty gift cards in your WooCommerce shop."
-msgstr "Accepteer Gifty cadeaubonnen in uw WooCommerce-shop."
-
-#: inc/WC_Integration_Gifty.php:79
-msgid "API Key"
-msgstr "API sleutel"
-
-#: inc/WC_Integration_Gifty.php:82
-msgid ""
-"Enter your API Key. You can manage API-keys in your Gifty dashboard under "
-"the Developer options."
-msgstr ""
-"Voer uw API-sleutel in. U kunt API-sleutels beheren in uw Gifty-dashboard op "
-"de instellingenpagina voor ontwikkelaars."
+msgstr "Accepteer Gifty-cadeaubonnen in uw WooCommerce-webshop."
 
 #: inc/WC_Integration_Gifty.php:88
-msgid "Gift Card field in cart"
-msgstr "Cadeaubon-veld in winkelwagen"
+msgid "API Key"
+msgstr "API-sleutel"
 
-#: inc/WC_Integration_Gifty.php:89
-msgid "Show gift card field on the cart page"
-msgstr "Toon het cadeaubon-veld in de winkelwagen"
+#: inc/WC_Integration_Gifty.php:91
+msgid ""
+"Enter your API key. You can manage API keys in your Gifty dashboard under "
+"Developer settings."
+msgstr ""
+"Voer uw API-sleutel in. U kunt API-sleutels beheren in uw Gifty-dashboard "
+"onder de instellingen voor ontwikkelaars."
 
-#: inc/WC_Integration_Gifty.php:92
-msgid "Should the gift card field be visible on the cart page."
-msgstr "Moet het cadeaubon-veld zichtbaar zijn in de winkelwagen."
+#: inc/WC_Integration_Gifty.php:97
+msgid "Gift card field in cart"
+msgstr "Cadeaubonveld in winkelwagen"
 
 #: inc/WC_Integration_Gifty.php:98
-msgid "Gift Card field in checkout"
-msgstr "Cadeaubon-veld tijdens afrekenen"
+msgid "Show gift card field on the cart page"
+msgstr "Toon het cadeaubonveld in de winkelwagen"
 
-#: inc/WC_Integration_Gifty.php:99
-msgid "Show gift card field on the checkout page"
-msgstr "Toon het cadeaubon-veld tijdens het afrekenen"
+#: inc/WC_Integration_Gifty.php:101
+msgid "Display the gift card input field on the cart page."
+msgstr "Toont het invoerveld voor cadeaubonnen in de winkelwagen."
 
-#: inc/WC_Integration_Gifty.php:102
-msgid "Should the gift card field be visible on the checkout page."
-msgstr "Moet het cadeaubon-veld zichtbaar zijn tijdens het afrekenen."
+#: inc/WC_Integration_Gifty.php:107
+msgid "Gift card field in checkout"
+msgstr "Cadeaubonveld bij afrekenen"
 
 #: inc/WC_Integration_Gifty.php:108
+msgid "Show gift card field on the checkout page"
+msgstr "Toon het cadeaubonveld op de afrekenpagina"
+
+#: inc/WC_Integration_Gifty.php:111
+msgid "Display the gift card input field on the checkout page."
+msgstr "Toont het invoerveld voor cadeaubonnen op de afrekenpagina."
+
+#: inc/WC_Integration_Gifty.php:117
 msgid "Gift card through the coupon field"
-msgstr "Cadeaubon via het kortingscode-veld"
-
-#: inc/WC_Integration_Gifty.php:109
-msgid "Allow users to apply a gift card through the coupon field"
-msgstr ""
-"Sta gebruikers toe een cadeaubon toe te passen via het kortingscode-veld"
-
-#: inc/WC_Integration_Gifty.php:112
-msgid "Should the coupon field also accept gift cards."
-msgstr "Moet het kortingscode-veld ook cadeaubonnen accepteren."
+msgstr "Cadeaubon via kortingscodeveld"
 
 #: inc/WC_Integration_Gifty.php:118
+msgid "Allow customers to apply a gift card through the coupon field"
+msgstr "Klanten toestaan een cadeaubon in te voeren via het kortingscodeveld"
+
+#: inc/WC_Integration_Gifty.php:121
+msgid "Also accept Gifty gift card codes in WooCommerce's coupon field."
+msgstr ""
+"Accepteert ook Gifty-cadeauboncodes in het kortingscodeveld van WooCommerce."
+
+#: inc/WC_Integration_Gifty.php:127
 msgid "WooCommerce Analytics"
 msgstr "WooCommerce Analytics"
 
-#: inc/WC_Integration_Gifty.php:119
+#: inc/WC_Integration_Gifty.php:128
 msgid "Enable calculation corrections"
 msgstr "Berekeningscorrecties inschakelen"
 
-#: inc/WC_Integration_Gifty.php:122
+#: inc/WC_Integration_Gifty.php:131
 msgid ""
 "Apply corrections on WooCommerce Analytics data for correct tax and revenue "
 "reporting."
 msgstr ""
-"Pas correcties toe op WooCommerce Analytics-gegevens voor correcte "
-"belasting- en inkomstenrapportage."
+"Pas correcties toe op WooCommerce Analytics-gegevens voor een juiste btw- en "
+"omzetrapportage."
 
-#: inc/WC_Integration_Gifty.php:128
+#: inc/WC_Integration_Gifty.php:137
 msgid "Compatibility fixes"
-msgstr "Compatibiliteit-correcties"
+msgstr "Compatibiliteitsaanpassingen"
 
-#: inc/WC_Integration_Gifty.php:129
+#: inc/WC_Integration_Gifty.php:138
 msgid "Enable compatibility fixes with other plugins"
-msgstr "Compatibiliteit-correcties met andere plug-ins inschakelen"
+msgstr "Compatibiliteitsaanpassingen met andere plugins inschakelen"
 
-#: inc/WC_Integration_Gifty.php:132
+#: inc/WC_Integration_Gifty.php:141
 msgid ""
 "Enable fixes and improvements to work better with other WordPress plugins."
 msgstr ""
-"Schakel correcties en verbeteringen in voor een betere samenwerking met "
-"andere WordPress-plug-ins."
+"Schakel aanpassingen en verbeteringen in voor een betere samenwerking met "
+"andere WordPress-plugins."
 
-#: inc/WC_Integration_Gifty.php:154
-msgid "The API-key is invalid."
+#: inc/WC_Integration_Gifty.php:163
+msgid "The API key is invalid."
 msgstr "De API-sleutel is ongeldig."
+
+#: inc/WC_Integration_Gifty.php
+msgid ""
+"The API key is saved, but we could not check it because Gifty is not "
+"available right now. Save the settings again later to check the key."
+msgstr ""
+"De API-sleutel is opgeslagen, maar we konden deze niet controleren omdat "
+"Gifty nu niet beschikbaar is. Sla de instellingen later opnieuw op om de "
+"sleutel te controleren."
 
 #: templates/admin/order/gift-card-payment.php:12
 msgid "Order Total"
 msgstr "Totaal"
 
-#: templates/admin/order/gift-card-payment.php:28
+#: templates/admin/order/gift-card-payment.php:26
 msgid "Paid"
 msgstr "Betaald"
 
-#: templates/admin/order/gift-card-payment.php:43
+#. translators: 1: date, 2: Gifty
+#: templates/admin/order/gift-card-payment.php:38
 #, php-format
 msgid "%1$s via %2$s"
 msgstr "%1$s via %2$s"
 
-#: templates/admin/order/gift-card-payment.php:73
+#: templates/admin/order/gift-card-payment.php:69
 msgid "Refunded"
 msgstr "Terugbetaald"
 
-#: templates/admin/order/gift-card-refund-totals.php:10
+#: templates/admin/order/gift-card-refund-status.php:22
+msgid "Refund not finished"
+msgstr "Terugbetaling niet afgerond"
+
+#: templates/admin/order/gift-card-refund-totals.php:22
+msgid "Amount already refunded to Gifty gift cards"
+msgstr "Bedrag al terugbetaald op Gifty-cadeaubonnen"
+
+#: templates/admin/order/gift-card-refund-totals.php:26
+msgid "Amount available to refund to Gifty gift cards"
+msgstr "Bedrag beschikbaar om terug te betalen op Gifty-cadeaubonnen"
+
+#. translators: 1: amount, 2: Gifty
+#: templates/admin/order/gift-card-refund-totals.php:34
 #, php-format
 msgid "Refund %1$s via %2$s"
 msgstr "Betaal %1$s terug via %2$s"
-
-#: templates/admin/order/gift-card-refund-totals.php:12
-msgid "Amount already refunded to Gifty gift cards"
-msgstr "Bedrag al teruggestort op Gifty cadeaubonnen"
-
-#: templates/admin/order/gift-card-refund-totals.php:16
-msgid "Amount available to refund to Gifty gift cards"
-msgstr "Bedrag beschikbaar om terug te betalen op Gifty-cadeaubonnen"
 
 #: templates/cart/gift-card-form.php:12
 msgid "Have a gift card?"
@@ -302,232 +784,81 @@ msgstr "Totaal"
 #: templates/cart/gift-card-totals.php:15
 #: templates/cart/gift-card-totals.php:19
 msgid "before gift cards"
-msgstr "voor cadeaubonnen"
+msgstr "vóór cadeaubonnen"
 
 #: templates/cart/gift-card-totals.php:48
 msgid "[Remove]"
-msgstr "[Verwijder]"
+msgstr "[Verwijderen]"
 
-#. Plugin Name of the plugin/theme
-msgid "Gifty for WooCommerce"
-msgstr "Gifty voor WooCommerce"
+#: templates/admin/order/gift-card-payment.php
+msgid "Order total after gift cards"
+msgstr "Besteltotaal na cadeaubonnen"
 
-#. Plugin URI of the plugin/theme
-msgid "https://github.com/giftyhq/plugin-woocommerce"
-msgstr "https://github.com/giftyhq/plugin-woocommerce"
-
-#. Description of the plugin/theme
+#. translators: 1: PHP version, 2: WooCommerce version
+#: gifty-woocommerce.php
+#, php-format
 msgid ""
-"WordPress plugin for accepting Gifty gift cards in your WooCommerce shop."
+"Gifty for WooCommerce requires at least PHP %1$s and WooCommerce %2$s. Gift "
+"cards will not work until you update."
 msgstr ""
-"WordPress plug-in voor het accepteren van cadeaubonnen in uw WooCommerce-"
-"shop."
+"Voor Gifty voor WooCommerce is minimaal PHP %1$s en WooCommerce %2$s nodig. "
+"Cadeaubonnen werken pas weer nadat u heeft bijgewerkt."
 
-#. Author of the plugin/theme
-msgid "Gifty B.V."
-msgstr "Gifty B.V."
+#: gifty-woocommerce.php
+msgid ""
+"Gifty for WooCommerce is not completely installed. Gift cards will not work "
+"until you reinstall the plugin."
+msgstr ""
+"Gifty voor WooCommerce is niet volledig geïnstalleerd. Cadeaubonnen werken "
+"pas weer nadat u de plugin opnieuw heeft geïnstalleerd."
 
-#. Author URI of the plugin/theme
-msgid "https://gifty.nl"
-msgstr "https://gifty.nl"
+#: inc/WC_Integration_Gifty.php
+msgid ""
+"Gifty for WooCommerce could not start, so gift cards may not work. Check the "
+"WooCommerce logs for details."
+msgstr ""
+"Gifty voor WooCommerce kon niet starten, waardoor cadeaubonnen mogelijk niet "
+"werken. Bekijk de WooCommerce-logboeken voor meer informatie."
 
-#, fuzzy
-#~ msgid "|>"
-#~ msgstr "|>"
+#: inc/WC_Integration_Gifty.php
+msgid "Accept gift cards"
+msgstr "Cadeaubonnen accepteren"
 
-#, fuzzy
-#~ msgid "??"
-#~ msgstr "??"
+#: inc/WC_Integration_Gifty.php
+msgid "Customers can pay with a gift card"
+msgstr "Klanten kunnen met een cadeaubon betalen"
 
-#, fuzzy
-#~ msgid "||"
-#~ msgstr "||"
+#: inc/WC_Integration_Gifty.php
+msgid ""
+"Turn this off to stop accepting gift cards. Gift cards on existing orders "
+"are still charged and can be refunded, which does not happen when you "
+"deactivate the plugin."
+msgstr ""
+"Zet dit uit om geen nieuwe cadeaubonnen meer te accepteren. Cadeaubonnen op "
+"bestaande bestellingen worden nog wel verzilverd en kunnen worden "
+"terugbetaald. Dat gebeurt niet als u de plugin deactiveert."
 
-#, fuzzy
-#~ msgid "&&"
-#~ msgstr "&&"
-
-#~ msgid "|"
-#~ msgstr "|"
-
-#, fuzzy
-#~ msgid "^"
-#~ msgstr "^"
-
-#~ msgid "&"
-#~ msgstr "&"
-
-#, fuzzy
-#~ msgid "==/!=/===/!=="
-#~ msgstr "==/!=/===/!=="
-
-#, fuzzy
-#~ msgid "</>/<=/>="
-#~ msgstr "</>/<=/>="
-
-#, fuzzy
-#~ msgid "<</>>/>>>"
-#~ msgstr "<</>>/>>>"
-
-#~ msgid "/"
-#~ msgstr "/"
-
-#, javascript-format
-#~ msgid "Argument unexpected for: %s"
-#~ msgstr "Argument onverwacht voor: %s"
-
-#, javascript-format
-#~ msgid "Not enough arguments following: %s"
-#~ msgstr "Er zijn onvoldoende argumenten volgens: %s"
-
-#, javascript-format
-#~ msgid "Invalid JSON config file: %s"
-#~ msgstr "Ongeldig JSON-configuratiebestand: %s"
-
-#, fuzzy, javascript-format
-#~ msgid "Invalid configuration: %s, opts.count excludes opts.array."
-#~ msgstr "Ongeldige configuratie: %s, opts.count sluit opts.array uit."
-
-#, fuzzy, javascript-format
-#~ msgid "Invalid configuration: %s, opts.count excludes opts.narg."
-#~ msgstr "Ongeldige configuratie: %s, opts.count sluit opts.narg uit."
-
-#~ msgid "Positionals:"
-#~ msgstr "Placements:"
-
-#~ msgid "command"
-#~ msgstr "opdracht"
-
-#~ msgid "Commands:"
-#~ msgstr "Opdrachten:"
-
-#~ msgid "default"
-#~ msgstr "standaard"
-
-#~ msgid "aliases:"
-#~ msgstr "aliassen:"
-
-#, javascript-format
-#~ msgid "deprecated: %s"
-#~ msgstr "verouderd: %s"
-
-#~ msgid "deprecated"
-#~ msgstr "verouderd"
-
-#~ msgid "Options:"
-#~ msgstr "Opties:"
-
-#~ msgid "boolean"
-#~ msgstr "boolean"
-
-#~ msgid "count"
-#~ msgstr "aantal"
-
-#~ msgid "string"
-#~ msgstr "string"
-
-#~ msgid "array"
-#~ msgstr "reeks"
-
-#~ msgid "number"
-#~ msgstr "nummer"
-
-#~ msgid "required"
-#~ msgstr "verplicht"
-
-#~ msgid "choices:"
-#~ msgstr "keuzes:"
-
-#~ msgid "Examples:"
-#~ msgstr "Voorbeelden:"
-
-#, fuzzy
-#~ msgid "generated-value"
-#~ msgstr "gegenereerde waarde"
-
-#~ msgid "default:"
-#~ msgstr "standaard:"
-
-#, fuzzy
-#~ msgid "Invalid values:"
-#~ msgstr "Ongeldige waarden:"
-
-#, javascript-format
-#~ msgid "Argument: %s, Given: %s, Choices: %s"
-#~ msgstr "Argument: %s, gegeven: %s, keuzen: %s"
-
-#~ msgid "Implications failed:"
-#~ msgstr "Implicaties mislukt:"
-
-#, javascript-format
-#~ msgid "Arguments %s and %s are mutually exclusive"
-#~ msgstr "Argumenten %s en %s sluiten elkaar wederzijds uit"
-
-#, javascript-format
-#~ msgid "Did you mean %s?"
-#~ msgstr "Bedoel je %s?"
-
-#, javascript-format
-#~ msgid "Argument check failed: %s"
-#~ msgstr "Argument controle mislukt: %s"
-
-#~ msgid "The used gift card is not valid anymore. Please try again."
-#~ msgstr "De gebruikte cadeaubon is niet meer geldig. Probeer het opnieuw."
-
+#. translators: 1: gift card code, masked, 2: amount, 3: transaction ID
+#: inc/Reservation.php
 #, php-format
-#~ msgid ""
-#~ "The used gift card (%s) on order (%s) cannot be retrieved from the API. "
-#~ "The gift card is not redeemed."
-#~ msgstr ""
-#~ "De gebruikte cadeaubon (%s) voor bestelling (%s) kan niet worden "
-#~ "opgehaald via de API. De cadeaubon is niet verzilverd."
+msgid ""
+"This order was paid while the plugin was not active, and gift card %1$s "
+"could not be charged for %2$s (%3$s). Check the gift card in Gifty."
+msgstr ""
+"Deze bestelling is betaald terwijl de plugin niet actief was, en cadeaubon "
+"%1$s kon niet worden verzilverd voor %2$s (%3$s). Controleer de cadeaubon in "
+"Gifty."
 
-#, php-format
-#~ msgid "Reserved %s on gift card %s with transaction %s"
-#~ msgstr "Er is %s gereserveerd op cadeaubon %s met transactie %s"
-
-#, php-format
-#~ msgid ""
-#~ "The used gift card on order (%s) has no reservation transaction "
-#~ "registered in WooCommerce, and therefore could not be finalized."
-#~ msgstr ""
-#~ "De gebruikte cadeaubon voor bestelling (%s) heeft geen "
-#~ "reserveringstransactie geregistreerd in WooCommerce en kon daarom niet "
-#~ "worden afgerond."
-
-#, php-format
-#~ msgid ""
-#~ "The used gift card (%s) on order (%s) cannot be retrieved from the API. "
-#~ "The gift card is not captured."
-#~ msgstr ""
-#~ "De gebruikte cadeaubon (%s) voor bestelling (%s) kan niet worden "
-#~ "opgehaald via de API. De cadeaubon-afschrijving is niet bevestigd."
-
-#~ msgid "The used gift card could not be redeemed. Please try again."
-#~ msgstr ""
-#~ "De gebruikte cadeaubon kan niet worden ingewisseld. Probeer het opnieuw."
-
-#, php-format
-#~ msgid ""
-#~ "The used gift card (%s) on order (%s) cannot be retrieved from the API. "
-#~ "The gift card is not released."
-#~ msgstr ""
-#~ "De gebruikte cadeaubon (%s) voor bestelling (%s) kan niet worden "
-#~ "opgehaald via de API. De cadeaubon is niet vrijgegeven."
-
-#, php-format
-#~ msgid "Released %s on gift card %s with transaction %s"
-#~ msgstr "Er is %s vrijgegeven voor cadeaubon %s met transactie %s"
-
-#~ msgid "Developer options"
-#~ msgstr "Ontwikkelaarsopties"
-
-#~ msgid "Enable testing"
-#~ msgstr "Testmodus inschakelen"
-
-#~ msgid ""
-#~ "Your API-calls will be faked for testing purposes. Do not enable this in "
-#~ "production."
-#~ msgstr ""
-#~ "Je API-oproepen worden gesimuleerd voor testdoeleinden. Schakel dit niet "
-#~ "in als de website toegankelijk is voor bezoekers."
+#: inc/OrderTasks.php
+msgid ""
+"This order was paid while the plugin was not active, and its total was "
+"calculated without the gift card in that time. The gift card is not charged, "
+"because the customer may have paid the complete amount. Did the customer "
+"only pay the rest? Then put the order on hold and change it back to charge "
+"the gift card."
+msgstr ""
+"Deze bestelling is betaald terwijl de plugin niet actief was, en in die tijd "
+"is het totaal berekend zonder de cadeaubon. De cadeaubon is niet verzilverd, "
+"omdat de klant mogelijk het volledige bedrag heeft betaald. Heeft de klant "
+"alleen het restant betaald? Zet de bestelling dan in de wacht en daarna weer "
+"terug om de cadeaubon te verzilveren."

@@ -63,7 +63,7 @@ final class Api
 
         try {
             $gift_cards = $cardManager->get_gift_cards_from_order( $order_id );
-        } catch ( \Exception $e ) {
+        } catch ( \Throwable $e ) {
             $gift_cards = [];
         }
 
@@ -81,7 +81,7 @@ final class Api
 
         try {
             $gift_cards = $cardManager->get_gift_cards_from_order( $order_id );
-        } catch ( \Exception $e ) {
+        } catch ( \Throwable $e ) {
             $gift_cards = [];
         }
 
@@ -101,7 +101,7 @@ final class Api
 
         try {
             $gift_cards = $cardManager->get_gift_cards_from_order( $order_id );
-        } catch ( \Exception $e ) {
+        } catch ( \Throwable $e ) {
             $gift_cards = [];
         }
 

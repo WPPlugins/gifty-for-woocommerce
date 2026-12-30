@@ -4,422 +4,147 @@ declare( strict_types=1 );
 
 namespace Gifty\WooCommerce;
 
-use Gifty\Client\Exceptions\ApiException;
-use Gifty\Client\GiftyClient;
+use Gifty\WooCommerce\Ledger\LedgerException;
+use Gifty\WooCommerce\Ledger\OrderGiftCard;
+use Gifty\WooCommerce\Ledger\OrderLedger;
 use WC_Abstract_Order;
-use WP_Error;
+use WC_Order;
+use WeakMap;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
+/**
+ * Keeps committed gift card deductions applied whenever WooCommerce recalculates an order's totals,
+ * and renders gift card rows on customer order views, emails, and the admin order totals summary.
+ */
 class WC_Gifty_Order {
+    private OrderLedger $ledger;
     private GiftCardManager $gift_card_manager;
-    private GiftyClient $client;
 
-    public function __construct( GiftyClient $client ) {
-        $this->client = $client;
+    // The order objects that get a new total, which the gift cards are not subtracted from yet.
+    private WeakMap $new_totals;
+
+    public function __construct( OrderLedger $ledger ) {
+        $this->ledger = $ledger;
         $this->gift_card_manager = new GiftCardManager();
+        $this->new_totals = new WeakMap();
 
-        // Revalidate gift card balances while checkout is started to prevent errors later on
-        add_action( 'woocommerce_checkout_process', [ $this, 'revalidate_gift_card_balances' ] );
-
-        // Redeem the gift cards and store the gift card data to the order meta
-        add_action( 'woocommerce_checkout_update_order_meta', [ $this, 'redeem_and_store_gift_cards' ] );
-
-        // Release redeem transactions when the order is cancelled or failed (for example using other PSP)
-        add_action( 'woocommerce_order_status_cancelled', [ $this, 'release_redeem_transactions' ] );
-        add_action( 'woocommerce_order_status_failed', [ $this, 'release_redeem_transactions' ] );
-
-        // Capture redeem transactions after the order is finalized
-        add_action( 'woocommerce_order_status_completed', [ $this, 'capture_redeem_transactions' ] );
-
-        // Include gift card totals when calculating order totals
-        add_action( 'woocommerce_order_after_calculate_totals', [ $this, 'calculate_order_totals' ], 10, 2 );
-
-        // Display gift cards in total tables on order views
-        add_action( 'woocommerce_get_order_item_totals',
-                    [ $this, 'display_gift_cards_in_order_totals' ],
-                    10,
-                    2 );
-
-        // Display gift cards in total tables on admin order views
-        add_action( 'woocommerce_admin_order_totals_after_tax', [ $this, 'display_total_in_admin_order_totals' ] );
+        // Deduct after other plugins changed the total, for example to correct the taxes.
+        Hooks::add_action( 'woocommerce_order_before_calculate_totals', [ $this, 'detect_new_total' ], 10, 2, [ $this, 'stop_calculation' ] );
+        Hooks::add_action( 'woocommerce_order_after_calculate_totals', [ $this, 'calculate_order_totals' ], 999, 2, [ $this, 'stop_calculation' ] );
+        Hooks::add_filter( 'woocommerce_get_order_item_totals', [ $this, 'display_gift_cards_in_order_totals' ], 10, 2 );
+        Hooks::add_action( 'woocommerce_admin_order_totals_after_tax', [ $this, 'display_total_in_admin_order_totals' ] );
     }
 
-    /**
-     * Revalidates the gift card balances in the session
-     * We do this to show potential (balance) errors early on before the order is placed.
-     * This is just an extra check for the users experience, the gift card will be validated again
-     * before the (rest) payment starts.
-     *
-     * @return void|WP_Error
-     */
-    public function revalidate_gift_card_balances() {
-        if ( $this->gift_card_manager->session_has_gift_cards() === false ) {
-            return;
-        }
-
-        // Update calculations
-        $this->gift_card_manager->update_amount_used_per_gift_card_for_order_total(
-            (float) WC()->session->get( 'gifty_original_cart_total' )
-        );
-
-        $session_gift_cards = $this->gift_card_manager->get_gift_cards_from_session();
-
-        foreach ( $session_gift_cards as $session_gift_card ) {
-            try {
-                $gift_card = $this->client->giftCards->get( $session_gift_card->get_code() );
-            } catch ( ApiException $e ) {
-                wc_add_notice( 'Gifty: ' . $e->getMessage(), 'error' );
-                $this->send_ajax_failure_response();
-                exit();
-            }
-
-            $gift_card_balance = (float) $gift_card->getBalance() / 100;
-
-            if ( $gift_card_balance !== $session_gift_card->get_balance() ) {
-                $session_gift_card->set_balance( $gift_card_balance );
-                $this->gift_card_manager->upsert_gift_card_to_session( $session_gift_card );
-
-                // Return the user to the checkout page with the updated gift card data
-                wc_add_notice( __( 'The balance of one or more gift cards has changed, please review the gift cards before placing the order.',
-                                   'gifty-woocommerce' ),
-                               'error' );
-                $this->send_ajax_failure_response();
-            }
+    public function detect_new_total( $and_taxes, $order ): void {
+        if ( $order instanceof WC_Order && OrderReader::uses_gift_cards( $order ) ) {
+            $this->new_totals[ $order ] = true;
         }
     }
 
     /**
-     * Store the session data containing the gift card data to the order meta and
-     * redeem the used gift cards to make sure the used balance is reserved
+     * Fail-closed error handler for calculate_totals hooks: rethrow only for gift card orders so they are never
+     * saved with an unreduced total (which would charge the customer twice), while non-gift-card orders continue.
      *
-     * @param int $order_id
-     *
-     * @return void
-     * @throws \Exception
+     * @throws \Throwable
      */
-    public function redeem_and_store_gift_cards( int $order_id ): void {
-        if ( $this->gift_card_manager->session_has_gift_cards() === false ) {
-            return;
+    public function stop_calculation( \Throwable $e, $and_taxes, $order ): void {
+        if ( $order instanceof WC_Order && OrderReader::uses_gift_cards( $order ) ) {
+            throw $e;
         }
-
-        $order = wc_get_order( $order_id );
-
-        /*
-         * Update the order status if the current status is 'failed'
-         * We do does so that we will receive the 'woocommerce_order_status_changed' hook if the (rest)payment fails
-         * again, so that we can release the gift card redeem transaction.
-         * It seems this currently is the best way to hook in to failed payments.
-         */
-        if ( $order->get_status() === 'failed' ) {
-            $order->update_status( 'pending' );
-        }
-
-        // Save the gift card data on the order
-        $this->gift_card_manager->save_session_gift_cards_to_order_meta( $order_id );
-
-        // Redeem the gift cards
-        $gift_cards = $this->gift_card_manager->get_gift_cards_from_session();
-        $transaction_ids = [];
-
-        try {
-            foreach ( $gift_cards as $key => $gift_card ) {
-                // Make a reservation on the gift card through the Gifty API
-                $transaction = $this->client->giftCards->redeem( $gift_card->get_code(), [
-                    'amount' => $gift_card->get_amount_used() * 100,
-                    'currency' => 'EUR',
-                    'capture' => false
-                ] );
-
-                // Store the transaction id for error handling
-                $transaction_ids[] = $transaction->getId();
-
-                // Save the transaction id to the gift card
-                $gift_card->set_transaction_id_redeem( $transaction->getId() );
-                $gift_cards[ $key ] = $gift_card;
-
-                // Add a note to the order
-                $this->save_order_notice(
-                    $order,
-                    sprintf(
-                        __( 'Gift card %s redeemed for %s (%s)', 'gifty-woocommerce' ),
-                        $gift_card->get_masked_code(),
-                        wc_price( $gift_card->get_amount_used(), [ 'currency' => $order->get_currency() ] ),
-                        $transaction->getId()
-                    )
-                );
-            }
-        } catch ( ApiException $e ) {
-            // Add error message to the order
-            $this->save_order_notice(
-                $order,
-                sprintf(
-                    __( 'Error while redeeming gift cards. Error: %s', 'gifty-woocommerce' ),
-                    $e->getMessage()
-                )
-            );
-
-            // Release previous transactions
-            foreach ( $transaction_ids as $transaction_id ) {
-                try {
-                    $transaction = $this->client->transactions->release( $transaction_id );
-
-                    // Save the transaction id to the gift card
-                    $gift_card->set_transaction_id_release( $transaction->getId() );
-                    $gift_cards[ $gift_card->get_id() ] = $gift_card;
-
-                    // Add a note to the order
-                    $this->save_order_notice(
-                        $order,
-                        sprintf(
-                            __( 'Gift card %s released for %s (%s)', 'gifty-woocommerce' ),
-                            $gift_card->get_masked_code(),
-                            wc_price( $gift_card->get_amount_used(), [ 'currency' => $order->get_currency() ] ),
-                            $transaction->getId()
-                        )
-                    );
-                } catch ( ApiException $e ) {
-                    // Add a note to the order
-                    $this->save_order_notice(
-                        $order,
-                        sprintf(
-                            __( 'Gift card %s could not be released for %s (%s). Error: ', 'gifty-woocommerce' ),
-                            $gift_card->get_masked_code(),
-                            wc_price( $gift_card->get_amount_used(), [ 'currency' => $order->get_currency() ] ),
-                            $transaction_id,
-                            $e->getMessage()
-                        )
-                    );
-                }
-            }
-
-            wc_add_notice( 'Gifty: ' . $e->getMessage(), 'error' );
-            $this->send_ajax_failure_response();
-            exit();
-        }
-
-        // Save the updated data that now contains the redeem transaction id
-        $this->gift_card_manager->upsert_gift_cards_to_order_meta( $order_id, $gift_cards );
     }
 
     /**
-     * Release the redeem transactions when the order fails
+     * Re-apply gift card deductions after WooCommerce recalculates order totals from line items.
      *
-     * @param int $order_id
+     * Once for each calculation: another plugin can calculate the order again within the same hook, see WC_Gifty_Cart.
      *
-     * @return void
-     * @throws \Exception
+     * @throws LedgerException Propagates DB errors so the order is not saved with an unreduced total, see stop_calculation().
      */
-    public function release_redeem_transactions( int $order_id ): void {
-        $gift_cards = $this->gift_card_manager->get_gift_cards_from_order( $order_id );
-
-        if ( $gift_cards === null ) {
+    public function calculate_order_totals( $and_taxes, $order ): void {
+        if ( ! $order instanceof WC_Order || $order->get_id() === 0 || ! isset( $this->new_totals[ $order ] ) ) {
             return;
         }
 
-        $order = wc_get_order( $order_id );
+        unset( $this->new_totals[ $order ] );
 
-        foreach ( $gift_cards as $key => $gift_card ) {
-            // Check if it is possible to release the transaction still
-            if ( $gift_card->get_transaction_id_capture() !== null ||
-                 $gift_card->get_transaction_id_redeem() === null ||
-                 $gift_card->get_transaction_id_release() !== null
-            ) {
-                continue;
-            }
+        $cents = array_sum( array_map(
+            fn( SessionGiftCard $gift_card ): int => $gift_card->get_amount_used_in_cents(),
+            $this->gift_card_manager->get_gift_cards( $order )
+        ) );
 
-            try {
-                $transaction = $this->client->transactions->release( $gift_card->get_transaction_id_redeem() );
-                $gift_card->set_transaction_id_release( $transaction->getId() );
-                $gift_card->set_amount_refunded( $gift_card->get_amount_used() );
+        if ( $cents > 0 ) {
+            $total = (float) $order->get_total( 'edit' );
 
-                $gift_cards[ $key ] = $gift_card;
-
-                // Add a note to the order
-                $this->save_order_notice(
-                    $order,
-                    sprintf(
-                        __( 'Gift card %s released for %s (%s)', 'gifty-woocommerce' ),
-                        $gift_card->get_masked_code(),
-                        wc_price( $gift_card->get_amount_used(), [ 'currency' => $order->get_currency() ] ),
-                        $transaction->getId()
-                    )
-                );
-            } catch ( ApiException $e ) {
-                // Add a note to the order
-                $this->save_order_notice(
-                    $order,
-                    sprintf(
-                        __( 'Gift card %s could not be released for %s (%s). Error: ', 'gifty-woocommerce' ),
-                        $gift_card->get_masked_code(),
-                        wc_price( $gift_card->get_amount_used(), [ 'currency' => $order->get_currency() ] ),
-                        $gift_card->get_transaction_id_redeem(),
-                        $e->getMessage()
-                    )
-                );
-            }
+            // The gift cards can pay more than the order costs now, see PaymentHold::excess()
+            $this->ledger->save_order_total( $order->get_id(), $total );
+            $order->set_total( wc_format_decimal( max( 0, round( $total * 100 ) - $cents ) / 100 ) );
         }
-
-        $this->gift_card_manager->upsert_gift_cards_to_order_meta( $order_id, $gift_cards );
-    }
-
-    public function capture_redeem_transactions( int $order_id ): void {
-        $gift_cards = $this->gift_card_manager->get_gift_cards_from_order( $order_id );
-
-        if ( $gift_cards === null ) {
-            return;
-        }
-
-        $order = wc_get_order( $order_id );
-
-        foreach ( $gift_cards as $key => $gift_card ) {
-            if ( $gift_card->get_transaction_id_release() !== null ) {
-                // Add a note to the order this gift card was released before
-                $this->save_order_notice(
-                    $order,
-                    sprintf(
-                        __( 'Gift card %s was already released for %s (%s). Payment not applied.',
-                            'gifty-woocommerce' ),
-                        $gift_card->get_masked_code(),
-                        wc_price( $gift_card->get_amount_used(), [ 'currency' => $order->get_currency() ] ),
-                        $gift_card->get_transaction_id_release()
-                    )
-                );
-            }
-
-            if (
-                $gift_card->get_transaction_id_redeem() === null ||
-                $gift_card->get_transaction_id_capture() !== null
-            ) {
-                continue;
-            }
-
-            try {
-                $transaction = $this->client->transactions->capture( $gift_card->get_transaction_id_redeem() );
-                $gift_card->set_transaction_id_capture( $transaction->getId() );
-
-                $gift_cards[ $key ] = $gift_card;
-
-                // Add a note to the order
-                $this->save_order_notice(
-                    $order,
-                    sprintf(
-                        __( 'Gift card %s captured for %s (%s)', 'gifty-woocommerce' ),
-                        $gift_card->get_masked_code(),
-                        wc_price( $gift_card->get_amount_used(), [ 'currency' => $order->get_currency() ] ),
-                        $transaction->getId()
-                    )
-                );
-            } catch ( ApiException $e ) {
-                // Add a note to the order
-                $this->save_order_notice(
-                    $order,
-                    sprintf(
-                        __( 'Gift card %s could not be captured for %s (%s). Error: ', 'gifty-woocommerce' ),
-                        $gift_card->get_masked_code(),
-                        wc_price( $gift_card->get_amount_used(), [ 'currency' => $order->get_currency() ] ),
-                        $gift_card->get_transaction_id_redeem(),
-                        $e->getMessage()
-                    )
-                );
-            }
-        }
-
-        $this->gift_card_manager->upsert_gift_cards_to_order_meta( $order_id, $gift_cards );
-    }
-
-    public function calculate_order_totals( bool $andTaxes, WC_Abstract_Order $order ): void {
-        // Check if type is WC_Order or WC_Order_Refund
-        if ( ! is_a( $order, 'WC_Order' ) &&
-             ! is_a( $order, 'WC_Order_Refund' ) ) {
-            return;
-        }
-
-        $gift_cards = $this->gift_card_manager->get_gift_cards_from_order( $order->get_id() );
-
-        if ( ! $gift_cards ) {
-            return;
-        }
-
-        $gift_cards_total = 0;
-        foreach ( $gift_cards as $gift_card ) {
-            $gift_cards_total += $gift_card->get_amount_used();
-        }
-
-        $order->set_total( max( 0, $order->get_total() - $gift_cards_total ) );
     }
 
     /**
-     * Get totals for display on pages and in emails
+     * Insert gift card deduction rows right before `order_total` on thank-you pages, My Account, and emails.
+     *
+     * @param array|null        $total_rows
+     * @param WC_Abstract_Order $order
      */
-    public function display_gift_cards_in_order_totals(
-        ?array $total_rows,
-        WC_Abstract_Order $order
-    ): ?array {
-        if ( $total_rows === null ) {
-            return null;
+    public function display_gift_cards_in_order_totals( $total_rows, $order ) {
+        if ( ! is_array( $total_rows ) || ! $order instanceof WC_Abstract_Order ) {
+            return $total_rows;
         }
 
-        $gift_cards = $this->gift_card_manager->get_gift_cards_from_order( $order->get_id() );
+        $gift_cards = $this->gift_card_manager->get_gift_cards_for_display( $order );
 
         if ( ! $gift_cards ) {
             return $total_rows;
         }
 
-        // Remove the order total row, so we can add gift cards before this line
-        $total_row = $total_rows['order_total'] ?? [];
+        // The gift cards come before the total
+        $total_row = $total_rows['order_total'] ?? null;
+        unset( $total_rows['order_total'] );
 
-        if ( isset( $total_rows['order_total'] ) ) {
-            unset( $total_rows['order_total'] );
-        }
-
-        foreach ( $gift_cards as $gift_card ) {
-            $total_rows[] = [
-                'label' => __( 'Gift Card', 'gifty-woocommerce' ) . ' ' . ' (' . $gift_card->get_masked_code() . ')',
-                'value' => wp_kses_post( wc_price( $gift_card->get_amount_used() * - 1,
-                                                   [ 'currency' => $order->get_currency() ] ) ),
+        foreach ( array_values( $gift_cards ) as $index => $gift_card ) {
+            $total_rows[ 'gifty_gift_card_' . $index ] = [
+                'label' => __( 'Gift Card', 'gifty-woocommerce' ) . ' (' . $gift_card->get_masked_code() . ')',
+                'value' => wp_kses_post( wc_price( $gift_card->get_amount_used() * -1, [ 'currency' => $order->get_currency() ] ) ),
             ];
         }
 
-        // Reapply the total row
-        $total_rows['order_total'] = $total_row;
+        if ( $total_row !== null ) {
+            $total_rows['order_total'] = $total_row;
+        }
 
         return $total_rows;
     }
 
-    public function display_total_in_admin_order_totals( int $orderId ): void {
-        $gift_cards = $this->gift_card_manager->get_gift_cards_from_order( $orderId );
+    public function display_total_in_admin_order_totals( $order_id ): void {
+        $order = wc_get_order( $order_id );
+        $gift_cards = $order instanceof WC_Order ? $this->gift_card_manager->get_gift_cards_for_display( $order ) : [];
 
         if ( ! $gift_cards ) {
             return;
         }
 
-        $order = wc_get_order( $orderId );
-
-        $gift_cards_total = 0;
-        $gift_cards_refund_total = 0;
-
-        foreach ( $gift_cards as $gift_card ) {
-            $gift_cards_total += $gift_card->get_amount_used();
-            $gift_cards_refund_total += $gift_card->get_amount_refunded();
-        }
-
-        $gift_card_payment_date = null;
-        if ( $order->get_date_paid() ) {
-            $gift_card_payment_date = $order->get_date_paid()->date_i18n( get_option( 'date_format' ) );
-        }
+        // Only what was charged is paid. The amount of the other gift cards never left the gift card.
+        $charged = array_filter( $gift_cards, fn( SessionGiftCard $gift_card ): bool => $gift_card->get_state() === OrderGiftCard::CAPTURED );
+        $sum = fn( array $cards, string $method ): float => array_sum( array_map( fn( SessionGiftCard $card ): float => $card->$method(), $cards ) );
+        $gift_cards_total = $sum( $gift_cards, 'get_amount_used' );
 
         wc_get_template(
             'admin/order/gift-card-payment.php',
             [
                 'gift_cards' => $gift_cards,
                 'gift_cards_total' => $gift_cards_total,
-                'gift_cards_refund_total' => $gift_cards_refund_total,
-                'gift_card_payment_date' => $gift_card_payment_date,
+                'gift_cards_paid_total' => $sum( $charged, 'get_amount_used' ),
+                'gift_cards_refund_total' => $sum( $charged, 'get_amount_refunded' ),
+                'gift_card_payment_date' => $charged ? $order->get_date_paid()?->date_i18n( get_option( 'date_format' ) ) : null,
+                'gift_card_statuses' => array_map( fn( SessionGiftCard $gift_card ): string => $this->get_status( $gift_card ), $gift_cards ),
                 'order' => $order,
-                'order_total' => $order->get_total() + $gift_cards_total,
+                // WooCommerce only shows this amount after the payment
+                'remaining_total' => $order->get_date_paid() === null ? (float) $order->get_total() : 0.0,
+                'order_total' => $this->get_total_before_gift_cards( $order, $gift_cards_total ),
             ],
             '',
             WC_Gifty()->get_plugin_root_path() . '/templates/'
@@ -427,36 +152,30 @@ class WC_Gifty_Order {
     }
 
     /**
-     * If checkout failed during an AJAX call, send failure response.
-     * From: class-wc-checkout.php
+     * What happened with a gift card that did not pay for the order (yet)
      */
-    protected function send_ajax_failure_response(): void {
-        if ( wp_doing_ajax() ) {
-            // Only print notices if not reloading the checkout, otherwise they're lost in the page reload.
-            if ( ! isset( WC()->session->reload_checkout ) ) {
-                $messages = wc_print_notices( true );
-            }
-
-            $response = [
-                'result' => 'failure',
-                'messages' => isset( $messages ) ? $messages : '',
-                'refresh' => isset( WC()->session->refresh_totals ),
-                'reload' => isset( WC()->session->reload_checkout ),
-            ];
-
-            unset( WC()->session->refresh_totals, WC()->session->reload_checkout );
-
-            wp_send_json( $response );
-        }
+    private function get_status( SessionGiftCard $gift_card ): string {
+        return match ( $gift_card->get_state() ) {
+            OrderGiftCard::PENDING => __( 'Not reserved', 'gifty-woocommerce' ),
+            OrderGiftCard::RESERVED, OrderGiftCard::CAPTURE_PENDING => __( 'Reserved, not charged yet', 'gifty-woocommerce' ),
+            OrderGiftCard::RELEASED, OrderGiftCard::REFUNDED => __( 'Released, not charged', 'gifty-woocommerce' ),
+            OrderGiftCard::SHORTFALL_ACCEPTED => __( 'Not charged, the order continued without this amount', 'gifty-woocommerce' ),
+            default => '',
+        };
     }
 
-    private function save_order_notice( \WC_Order $order, string $notice ): void {
-        // Log to order notes
-        $order->add_order_note(
-            sprintf(
-                __( 'Gifty: %s', 'gifty-woocommerce' ),
-                $notice
-            )
-        );
+    /**
+     * The gift cards can be higher than the order when the shop changed it, and then the total of WooCommerce is zero
+     */
+    private function get_total_before_gift_cards( WC_Order $order, float $gift_cards_total ): float {
+        $total = (float) $order->get_total();
+
+        try {
+            $attempt = $total > 0 ? null : $this->ledger->get_attempt( $order->get_id() );
+        } catch ( LedgerException $e ) {
+            $attempt = null;
+        }
+
+        return $attempt === null ? $total + $gift_cards_total : $attempt->original_order_total_cents / 100;
     }
 }

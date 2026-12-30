@@ -2,8 +2,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Gifty for WooCommerce\n"
-"POT-Creation-Date: 2024-01-09 15:48+0100\n"
-"PO-Revision-Date: 2020-09-03 16:26+0200\n"
+"POT-Creation-Date: 2026-12-29 17:10+0100\n"
+"PO-Revision-Date: 2026-12-29 17:10+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -15,258 +15,644 @@ msgstr ""
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: gifty-woocommerce.php\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
-"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;"
-"_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-KeywordsList: "
+"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 "X-Poedit-SearchPathExcluded-1: vendor\n"
 "X-Poedit-SearchPathExcluded-2: node_modules\n"
 "X-Poedit-SearchPathExcluded-3: build\n"
 
-#: gifty-woocommerce.php:136
+#. Plugin Name of the plugin/theme
+#: gifty-woocommerce.php
+msgid "Gifty for WooCommerce"
+msgstr ""
+
+#. Plugin URI of the plugin/theme
+#: gifty-woocommerce.php
+msgid "https://gifty.nl/en/integrations/woocommerce-gift-card-plugin"
+msgstr ""
+
+#. Description of the plugin/theme
+#: gifty-woocommerce.php
+msgid ""
+"WordPress plugin for accepting Gifty gift cards in your WooCommerce shop."
+msgstr ""
+
+#. Author of the plugin/theme
+#: gifty-woocommerce.php
+msgid "Gifty B.V."
+msgstr ""
+
+#. Author URI of the plugin/theme
+#: gifty-woocommerce.php
+msgid "https://gifty.nl"
+msgstr ""
+
+#: gifty-woocommerce.php:144
 #, php-format
 msgid ""
 "Gifty for WooCommerce requires WooCommerce to be installed and active. You "
 "can download %s here."
 msgstr ""
 
-#: gifty-woocommerce.php:146
+#: gifty-woocommerce.php:154
 msgid "Settings"
 msgstr ""
 
-#: inc/Admin/WC_Gifty_Refunds.php:116
+#: inc/Admin/OrderActions.php:96
+msgid "You are not allowed to change this order."
+msgstr ""
+
+#: inc/Admin/OrderActions.php:131
+msgid ""
+"Gift cards checked again, but the order is still on hold. See the order "
+"notes for details."
+msgstr ""
+
+#: inc/Admin/OrderActions.php:132
+msgid "Gift cards charged. The order is now being processed."
+msgstr ""
+
+#: inc/Admin/OrderActions.php:144
+msgid ""
+"Missing amount accepted, but the order is still on hold. See the order notes "
+"for details."
+msgstr ""
+
+#: inc/Admin/OrderActions.php:145
+msgid "Missing amount accepted. The order is now being processed."
+msgstr ""
+
+#: inc/Admin/OrderActions.php:166
+msgid "The refund is complete."
+msgstr ""
+
+#: inc/Admin/OrderActions.php:171
+msgid "Gifty refused the refund. See the order notes for details."
+msgstr ""
+
+#: inc/Admin/OrderActions.php:172
+msgid "The refund is not complete yet. See the status below."
+msgstr ""
+
+#: inc/Admin/OrderActions.php:196
+msgid "The order has changed in the meantime. Check the order and try again."
+msgstr ""
+
+#: inc/Admin/OrderSearch.php:53
+msgid "Gifty transaction ID"
+msgstr ""
+
+#: inc/Admin/PaymentNotices.php:99
+msgid ""
+"Gifty does not accept the API key for your shop. Customers can't use gift "
+"cards, and gift card orders will stay on hold until you update the key."
+msgstr ""
+
+#: inc/Admin/PaymentNotices.php:101
+msgid "Change the API key"
+msgstr ""
+
+#: inc/Admin/PaymentNotices.php
+msgid ""
+"Your orders could not be updated for the new version of the plugin. "
+"Customers can't use gift cards, and gift card orders can't be completed. The "
+"plugin tries again every 10 minutes. If this message stays, check the "
+"WooCommerce logs or contact Gifty."
+msgstr ""
+
+#: inc/Admin/PaymentNotices.php
+msgid "View the logs"
+msgstr ""
+
+#: inc/Admin/PaymentNotices.php:107
+msgid ""
+"Your orders are being updated for the new version of the plugin. Customers "
+"can't use gift cards until this finishes (usually less than a minute)."
+msgstr ""
+
+#: inc/Admin/PaymentNotices.php:115
+msgid ""
+"The gift cards on these orders have not been charged. Open an order for next "
+"steps:"
+msgstr ""
+
+#: inc/Admin/PaymentNotices.php:123
+msgid ""
+"A gift card refund is still unfinished for these orders. Open an order for "
+"next steps:"
+msgstr ""
+
+#. translators: 1: amount, 2: gift card codes, masked
+#: inc/Admin/PaymentNotices.php:147
 #, php-format
 msgid ""
-"Gift card %s has already been captured, so it cannot be refunded. Process "
-"this refund manually."
+"This order is not fully paid: %1$s is missing because gift card %2$s could "
+"not be charged. Do not ship the order yet."
 msgstr ""
 
-#: inc/Admin/WC_Gifty_Refunds.php:129
-#, php-format
+#: inc/Admin/PaymentNotices.php:151
 msgid ""
-"It is only supported to refund the full gift card payment at once. The "
-"refund should be %s."
+"If the customer paid the missing amount another way, you can continue "
+"processing this order. Otherwise, refund the remaining payment and cancel "
+"the order."
 msgstr ""
 
-#: inc/Admin/WC_Gifty_Refunds.php:141
+#. translators: %s: amount
+#: inc/Admin/PaymentNotices.php:155
 #, php-format
-msgid "Gift card %s has already been captured, so it cannot be refunded."
+msgid "Continue without %s"
 msgstr ""
 
-#: inc/Admin/WC_Gifty_Refunds.php:149
-msgid "Invalid refund amount"
-msgstr ""
-
-#: inc/Admin/WC_Gifty_Refunds.php:187
+#. translators: %s: amount
+#: inc/Admin/PaymentNotices.php:157
 #, php-format
-msgid "Refunded %s to gift card %s."
+msgid "Do you want to continue processing this order without the missing %s?"
 msgstr ""
 
-#: inc/Admin/WC_Gifty_Refunds.php:264 inc/WC_Gifty_Order.php:457
-#, php-format
-msgid "Gifty: %s"
-msgstr ""
-
-#: inc/Compatibility/WC_Gift_Cards.php:68 inc/WC_Gifty_Cart.php:179
-#: inc/WC_Gifty_Cart.php:245
-msgid "This gift card has already been applied"
-msgstr ""
-
-#: inc/Compatibility/WC_Gift_Cards.php:76 inc/WC_Gifty_Cart.php:186
-#: inc/WC_Gifty_Cart.php:252
-msgid "This gift card has no available balance"
-msgstr ""
-
-#: inc/WC_Gifty_Cart.php:202 inc/WC_Gifty_Cart.php:268
-msgid "Gift card applied successfully"
-msgstr ""
-
-#: inc/WC_Gifty_Cart.php:210 inc/WC_Gifty_Cart.php:275
-msgid "Invalid security token sent"
-msgstr ""
-
-#: inc/WC_Gifty_Cart.php:215
-msgid "Unable to apply gift card, session not found"
-msgstr ""
-
-#: inc/WC_Gifty_Cart.php:224
-msgid "Please enter a valid gift card code"
-msgstr ""
-
-#: inc/WC_Gifty_Cart.php:236
-msgid "This gift card does not exist"
-msgstr ""
-
-#: inc/WC_Gifty_Cart.php:280
-msgid "Unable to remove gift card, session not found"
-msgstr ""
-
-#: inc/WC_Gifty_Cart.php:291
-msgid "Gift card removed successfully"
-msgstr ""
-
-#: inc/WC_Gifty_Order.php:86
+#: inc/Admin/PaymentNotices.php:171
 msgid ""
-"The balance of one or more gift cards has changed, please review the gift "
+"The gift card for this order has not been charged yet, and we will not retry "
+"automatically. Do not ship the order yet."
+msgstr ""
+
+#: inc/Admin/PaymentNotices.php:165
+msgid ""
+"The gift card for this order could not be charged yet. We will retry "
+"automatically and process the order once it succeeds. Do not ship the order "
+"yet."
+msgstr ""
+
+#: inc/Admin/PaymentNotices.php:166
+#: templates/admin/order/gift-card-refund-status.php:43
+msgid "Try again"
+msgstr ""
+
+#: inc/Admin/WC_Gifty_Refunds.php:142
+msgid "This page is outdated. Refresh the page and try again."
+msgstr ""
+
+#: inc/Admin/WC_Gifty_Refunds.php:203
+msgid "refunded"
+msgstr ""
+
+#: inc/Admin/WC_Gifty_Refunds.php:204
+msgid "refused by Gifty"
+msgstr ""
+
+#: inc/Admin/WC_Gifty_Refunds.php:206
+msgid "not finished"
+msgstr ""
+
+#: inc/Admin/WC_Gifty_Refunds.php:207
+msgid "retrying automatically"
+msgstr ""
+
+#. translators: 1: gift card code, masked, 2: amount, 3: status
+#: inc/Admin/WC_Gifty_Refunds.php:232
+#, php-format
+msgid "Gift card %1$s, %2$s: %3$s."
+msgstr ""
+
+#: inc/Admin/WC_Gifty_Refunds.php:247
+msgid ""
+"Order items and stock have not been updated yet. Select them again when you "
+"refund the remaining amount."
+msgstr ""
+
+#: inc/Admin/WC_Gifty_Refunds.php:249
+msgid "You can start a new gift card refund once this one is complete."
+msgstr ""
+
+#: inc/Checkout.php:421
+msgid "Your cart has changed. Please try again."
+msgstr ""
+
+#: inc/Checkout.php:521
+msgid ""
+"The balance of one or more gift cards has changed. Please review your gift "
 "cards before placing the order."
 msgstr ""
 
-#: inc/WC_Gifty_Order.php:147
-#, php-format
-msgid "Gift card %s redeemed for %s (%s)"
+#: inc/Checkout.php:527
+msgid ""
+"The balance of one or more gift cards has changed. Please refresh the page "
+"to see the updated total."
 msgstr ""
 
-#: inc/WC_Gifty_Order.php:159
+#. translators: %s: error message
+#: inc/Checkout.php:647
 #, php-format
-msgid "Error while redeeming gift cards. Error: %s"
+msgid "Could not reserve gift cards: %s"
 msgstr ""
 
-#: inc/WC_Gifty_Order.php:177 inc/WC_Gifty_Order.php:244
-#, php-format
-msgid "Gift card %s released for %s (%s)"
+#: inc/Checkout.php:665
+msgid ""
+"Your gift card is no longer reserved for this order. Please place a new "
+"order."
 msgstr ""
 
-#: inc/WC_Gifty_Order.php:188 inc/WC_Gifty_Order.php:255
-#, php-format
-msgid "Gift card %s could not be released for %s (%s). Error: "
+#: inc/Checkout.php:675
+msgid ""
+"This gift card is no longer linked to your order. Please place a new order."
 msgstr ""
 
-#: inc/WC_Gifty_Order.php:283
-#, php-format
-msgid "Gift card %s was already released for %s (%s). Payment not applied."
+#: inc/Checkout.php:679
+msgid "We already received a payment for this order. Please contact us."
 msgstr ""
 
-#: inc/WC_Gifty_Order.php:309
-#, php-format
-msgid "Gift card %s captured for %s (%s)"
+#: inc/Checkout.php:795 inc/GiftCardApplier.php:41
+msgid "We couldn't check your gift card right now. Please try again shortly."
 msgstr ""
 
-#: inc/WC_Gifty_Order.php:320
-#, php-format
-msgid "Gift card %s could not be captured for %s (%s). Error: "
+#: inc/Checkout.php:799 inc/GiftCardApplier.php:55
+msgid "Too many attempts. Please try again in a few minutes."
 msgstr ""
 
-#: inc/WC_Gifty_Order.php:380 templates/admin/order/gift-card-payment.php:59
+#: inc/GiftCardApplier.php:48
+msgid "This gift card does not exist."
+msgstr ""
+
+#. translators: %s: currency code
+#: inc/GiftCardApplier.php:89
+#, php-format
+msgid "This gift card can only be used for payments in %s."
+msgstr ""
+
+#: inc/GiftCardApplier.php:96
+msgid "This gift card has already been applied."
+msgstr ""
+
+#: inc/GiftCardApplier.php:100
+msgid "This gift card has no available balance."
+msgstr ""
+
+#: inc/GiftCardManager.php:213
+msgid "Your gift card was removed from your cart. Please enter the code again."
+msgstr ""
+
+#: inc/Migration/Migrator.php
+msgid ""
+"The gift cards on this order could not be migrated to the new plugin "
+"version. Please check this order in Gifty before you complete it."
+msgstr ""
+
+#: inc/OrderItemGiftCard.php:36 inc/WC_Gifty_Order.php:78
+#: templates/admin/order/gift-card-payment.php:55
+#: templates/admin/order/gift-card-refund-status.php:29
 #: templates/admin/order/gift-card-totals.php:21
 #: templates/cart/gift-card-totals.php:36
 #: templates/cart/gift-card-totals.php:42
 msgid "Gift Card"
 msgstr ""
 
-#: inc/WC_Integration_Gifty.php:33
+#: inc/OrderLock.php:35
+msgid "This order is currently being updated. Wait a moment and try again."
+msgstr ""
+
+#. translators: %s: message
+#: inc/OrderNotes.php:41
+#, php-format
+msgid "Gifty: %s"
+msgstr ""
+
+#. translators: 1: gift card code, masked, 2: amount, 3: transaction ID
+#: inc/OrderTasks.php:199
+#, php-format
+msgid ""
+"Gift card %1$s was charged %2$s (%3$s). This is not refunded automatically—"
+"use the Gifty refund button if you want to return the balance to the "
+"customer."
+msgstr ""
+
+#: inc/OrderTasks.php:205
+msgid ""
+"The gift card was not released because this order was previously paid. "
+"Refund the gift card on this page if the order will not be fulfilled."
+msgstr ""
+
+#. translators: 1: gift card code, masked, 2: amount, 3: transaction ID
+#: inc/OrderTasks.php:220
+#, php-format
+msgid ""
+"Gift card %1$s was already released for %2$s (%3$s). Payment not applied."
+msgstr ""
+
+#: inc/Payment.php:323
+msgid ""
+"The order has changed in the meantime. Check the missing amount and try "
+"again."
+msgstr ""
+
+#. translators: 1: name of the employee, 2: amount, 3: gift card codes, masked
+#: inc/Payment.php:366
+#, php-format
+msgid ""
+"%1$s continued this order without the missing gift card amount of %2$s "
+"(%3$s)."
+msgstr ""
+
+#: inc/Payment.php:463
+msgid "An unexpected error occurred. Check the WooCommerce logs for details."
+msgstr ""
+
+#: inc/Payment.php:716
+msgid ""
+"The customer changed the cart or the gift cards after this order was placed"
+msgstr ""
+
+#: inc/Payment.php:717 inc/Reservation.php:372
+msgid "The gift card was refunded"
+msgstr ""
+
+#: inc/Payment.php:718 inc/Reservation.php:619
+msgid "The gift card is no longer reserved"
+msgstr ""
+
+#. translators: 1: amount, 2: gift card codes, masked, 3: reason
+#: inc/PaymentHold.php:44
+#, php-format
+msgid ""
+"Payment received, but %1$s from gift card %2$s is missing. Contact the "
+"customer before fulfilling this order. Reason: %3$s"
+msgstr ""
+
+#. translators: %s: error message
+#: inc/PaymentHold.php:59
+#, php-format
+msgid ""
+"Payment received, but the gift card could not be charged right now. We will "
+"retry automatically and process the order once it succeeds. Reason: %s"
+msgstr ""
+
+#. translators: 1: amount on the gift cards, 2: amount of the order
+#: inc/PaymentHold.php:76
+#, php-format
+msgid ""
+"The gift cards on this order pay %1$s, but the order is only %2$s after it "
+"was changed. Gifty can only charge the full gift card amount. Add the "
+"removed items again, recalculate the order and refund those items once the "
+"order is processed. Or cancel this order so the customer can place a new one."
+msgstr ""
+
+#: inc/PaymentHold.php:89
+msgid ""
+"Payment received, but the gift card could not be charged. Update the order "
+"status later to retry, and check the WooCommerce logs for details."
+msgstr ""
+
+#. translators: %s: amount
+#: inc/RefundProcessor.php:73
+#, php-format
+msgid ""
+"Another Gifty refund of %s is already in progress for this order. Refresh "
+"the page to see its status."
+msgstr ""
+
+#: inc/RefundProcessor.php:166
+msgid "The connection was interrupted."
+msgstr ""
+
+#. translators: %s: amount
+#: inc/RefundProcessor.php:197
+#, php-format
+msgid "Enter an amount greater than zero and no more than %s."
+msgstr ""
+
+#. translators: 1: gift card code, masked, 2: amount
+#: inc/RefundProcessor.php:217
+#, php-format
+msgid ""
+"This order has not been paid yet, so gift card %1$s can only be released in "
+"full (%2$s)."
+msgstr ""
+
+#. translators: 1: amount, 2: gift card code, masked, 3: transaction ID
+#: inc/RefundProcessor.php:397
+#, php-format
+msgid "Refunded %1$s to gift card %2$s (%3$s)"
+msgstr ""
+
+#. translators: 1: amount, 2: gift card code, masked, 3: error message
+#: inc/RefundProcessor.php:416
+#, php-format
+msgid "Could not refund %1$s to gift card %2$s: %3$s"
+msgstr ""
+
+#. translators: %s: error message
+#: inc/RefundProcessor.php:472
+#, php-format
+msgid ""
+"The gift card was refunded, but WooCommerce could not finish creating the "
+"refund. Check this order's refunds and stock, and do not refund the gift "
+"card again. Error: %s"
+msgstr ""
+
+#. translators: 1: amount, 2: error message
+#: inc/RefundProcessor.php:505
+#, php-format
+msgid ""
+"Could not finish the %1$s gift card refund. Try again on this page—do not "
+"refund it manually in Gifty. Error: %2$s"
+msgstr ""
+
+#. translators: 1: gift card code, masked, 2: amount, 3: transaction ID
+#: inc/Reservation.php:353
+#, php-format
+msgid ""
+"Gift card %1$s could not be released for %2$s (%3$s). Check the gift card in "
+"Gifty."
+msgstr ""
+
+#: inc/Reservation.php:393
+msgid ""
+"The reservation was released and the gift card code is no longer stored."
+msgstr ""
+
+#: inc/Reservation.php:509
+msgid "Could not yet confirm whether the gift card is reserved."
+msgstr ""
+
+#. translators: 1: gift card code, masked, 2: amount, 3: transaction ID
+#: inc/Reservation.php:547
+#, php-format
+msgid "Gift card %1$s reserved for %2$s (%3$s)"
+msgstr ""
+
+#. translators: 1: gift card code, masked, 2: amount, 3: transaction ID
+#: inc/Reservation.php:568
+#, php-format
+msgid "Gift card %1$s captured for %2$s (%3$s)"
+msgstr ""
+
+#. translators: 1: gift card code, masked, 2: amount, 3: transaction ID
+#: inc/Reservation.php:587
+#, php-format
+msgid "Gift card %1$s released for %2$s (%3$s)"
+msgstr ""
+
+#: inc/WC_Gifty_Cart.php:165 inc/WC_Gifty_Cart.php:209
+msgid "Gift card applied."
+msgstr ""
+
+#: inc/WC_Gifty_Cart.php:179 inc/WC_Gifty_Cart.php:215
+msgid "Your session has expired. Please refresh the page and try again."
+msgstr ""
+
+#: inc/WC_Gifty_Cart.php:183 inc/WC_Gifty_Cart.php:219
+msgid "Your cart session has expired. Please refresh the page and try again."
+msgstr ""
+
+#: inc/WC_Gifty_Cart.php:190
+msgid "Please enter a valid gift card code."
+msgstr ""
+
+#: inc/WC_Gifty_Cart.php:234
+msgid "Gift card removed."
+msgstr ""
+
+#: inc/WC_Gifty_Order.php:129
+msgid "Not reserved"
+msgstr ""
+
+#: inc/WC_Gifty_Order.php:130
+msgid "Reserved, not charged yet"
+msgstr ""
+
+#: inc/WC_Gifty_Order.php:131
+msgid "Released, not charged"
+msgstr ""
+
+#: inc/WC_Gifty_Order.php:132
+msgid "Not charged, the order continued without this amount"
+msgstr ""
+
+#: inc/WC_Integration_Gifty.php:31
 msgid "Gifty"
 msgstr ""
 
-#: inc/WC_Integration_Gifty.php:34
+#: inc/WC_Integration_Gifty.php:32
 msgid "Accept Gifty gift cards in your WooCommerce shop."
 msgstr ""
 
-#: inc/WC_Integration_Gifty.php:79
+#: inc/WC_Integration_Gifty.php:88
 msgid "API Key"
 msgstr ""
 
-#: inc/WC_Integration_Gifty.php:82
+#: inc/WC_Integration_Gifty.php:91
 msgid ""
-"Enter your API Key. You can manage API-keys in your Gifty dashboard under "
-"the Developer options."
+"Enter your API key. You can manage API keys in your Gifty dashboard under "
+"Developer settings."
 msgstr ""
 
-#: inc/WC_Integration_Gifty.php:88
-msgid "Gift Card field in cart"
-msgstr ""
-
-#: inc/WC_Integration_Gifty.php:89
-msgid "Show gift card field on the cart page"
-msgstr ""
-
-#: inc/WC_Integration_Gifty.php:92
-msgid "Should the gift card field be visible on the cart page."
+#: inc/WC_Integration_Gifty.php:97
+msgid "Gift card field in cart"
 msgstr ""
 
 #: inc/WC_Integration_Gifty.php:98
-msgid "Gift Card field in checkout"
+msgid "Show gift card field on the cart page"
 msgstr ""
 
-#: inc/WC_Integration_Gifty.php:99
-msgid "Show gift card field on the checkout page"
+#: inc/WC_Integration_Gifty.php:101
+msgid "Display the gift card input field on the cart page."
 msgstr ""
 
-#: inc/WC_Integration_Gifty.php:102
-msgid "Should the gift card field be visible on the checkout page."
+#: inc/WC_Integration_Gifty.php:107
+msgid "Gift card field in checkout"
 msgstr ""
 
 #: inc/WC_Integration_Gifty.php:108
+msgid "Show gift card field on the checkout page"
+msgstr ""
+
+#: inc/WC_Integration_Gifty.php:111
+msgid "Display the gift card input field on the checkout page."
+msgstr ""
+
+#: inc/WC_Integration_Gifty.php:117
 msgid "Gift card through the coupon field"
 msgstr ""
 
-#: inc/WC_Integration_Gifty.php:109
-msgid "Allow users to apply a gift card through the coupon field"
-msgstr ""
-
-#: inc/WC_Integration_Gifty.php:112
-msgid "Should the coupon field also accept gift cards."
-msgstr ""
-
 #: inc/WC_Integration_Gifty.php:118
+msgid "Allow customers to apply a gift card through the coupon field"
+msgstr ""
+
+#: inc/WC_Integration_Gifty.php:121
+msgid "Also accept Gifty gift card codes in WooCommerce's coupon field."
+msgstr ""
+
+#: inc/WC_Integration_Gifty.php:127
 msgid "WooCommerce Analytics"
 msgstr ""
 
-#: inc/WC_Integration_Gifty.php:119
+#: inc/WC_Integration_Gifty.php:128
 msgid "Enable calculation corrections"
 msgstr ""
 
-#: inc/WC_Integration_Gifty.php:122
+#: inc/WC_Integration_Gifty.php:131
 msgid ""
-"Apply corrections on WooCommerce Analytics data for correct tax and "
-"revenue reporting."
+"Apply corrections on WooCommerce Analytics data for correct tax and revenue "
+"reporting."
 msgstr ""
 
-#: inc/WC_Integration_Gifty.php:128
+#: inc/WC_Integration_Gifty.php:137
 msgid "Compatibility fixes"
 msgstr ""
 
-#: inc/WC_Integration_Gifty.php:129
+#: inc/WC_Integration_Gifty.php:138
 msgid "Enable compatibility fixes with other plugins"
 msgstr ""
 
-#: inc/WC_Integration_Gifty.php:132
+#: inc/WC_Integration_Gifty.php:141
 msgid ""
 "Enable fixes and improvements to work better with other WordPress plugins."
 msgstr ""
 
-#: inc/WC_Integration_Gifty.php:154
-msgid "The API-key is invalid."
+#: inc/WC_Integration_Gifty.php:163
+msgid "The API key is invalid."
+msgstr ""
+
+#: inc/WC_Integration_Gifty.php
+msgid ""
+"The API key is saved, but we could not check it because Gifty is not "
+"available right now. Save the settings again later to check the key."
 msgstr ""
 
 #: templates/admin/order/gift-card-payment.php:12
 msgid "Order Total"
 msgstr ""
 
-#: templates/admin/order/gift-card-payment.php:28
+#: templates/admin/order/gift-card-payment.php:26
 msgid "Paid"
 msgstr ""
 
-#: templates/admin/order/gift-card-payment.php:43
+#. translators: 1: date, 2: Gifty
+#: templates/admin/order/gift-card-payment.php:38
 #, php-format
 msgid "%1$s via %2$s"
 msgstr ""
 
-#: templates/admin/order/gift-card-payment.php:73
+#: templates/admin/order/gift-card-payment.php:69
 msgid "Refunded"
 msgstr ""
 
-#: templates/admin/order/gift-card-refund-totals.php:10
-#, php-format
-msgid "Refund %1$s via %2$s"
+#: templates/admin/order/gift-card-refund-status.php:22
+msgid "Refund not finished"
 msgstr ""
 
-#: templates/admin/order/gift-card-refund-totals.php:12
+#: templates/admin/order/gift-card-refund-totals.php:22
 msgid "Amount already refunded to Gifty gift cards"
 msgstr ""
 
-#: templates/admin/order/gift-card-refund-totals.php:16
+#: templates/admin/order/gift-card-refund-totals.php:26
 msgid "Amount available to refund to Gifty gift cards"
+msgstr ""
+
+#. translators: 1: amount, 2: Gifty
+#: templates/admin/order/gift-card-refund-totals.php:34
+#, php-format
+msgid "Refund %1$s via %2$s"
 msgstr ""
 
 #: templates/cart/gift-card-form.php:12
@@ -295,23 +681,58 @@ msgstr ""
 msgid "[Remove]"
 msgstr ""
 
-#. Plugin Name of the plugin/theme
-msgid "Gifty for WooCommerce"
+#: templates/admin/order/gift-card-payment.php
+msgid "Order total after gift cards"
 msgstr ""
 
-#. Plugin URI of the plugin/theme
-msgid "https://github.com/giftyhq/plugin-woocommerce"
-msgstr ""
-
-#. Description of the plugin/theme
+#. translators: 1: PHP version, 2: WooCommerce version
+#: gifty-woocommerce.php
+#, php-format
 msgid ""
-"WordPress plugin for accepting Gifty gift cards in your WooCommerce shop."
+"Gifty for WooCommerce requires at least PHP %1$s and WooCommerce %2$s. Gift "
+"cards will not work until you update."
 msgstr ""
 
-#. Author of the plugin/theme
-msgid "Gifty B.V."
+#: gifty-woocommerce.php
+msgid ""
+"Gifty for WooCommerce is not completely installed. Gift cards will not work "
+"until you reinstall the plugin."
 msgstr ""
 
-#. Author URI of the plugin/theme
-msgid "https://gifty.nl"
+#: inc/WC_Integration_Gifty.php
+msgid ""
+"Gifty for WooCommerce could not start, so gift cards may not work. Check the "
+"WooCommerce logs for details."
+msgstr ""
+
+#: inc/WC_Integration_Gifty.php
+msgid "Accept gift cards"
+msgstr ""
+
+#: inc/WC_Integration_Gifty.php
+msgid "Customers can pay with a gift card"
+msgstr ""
+
+#: inc/WC_Integration_Gifty.php
+msgid ""
+"Turn this off to stop accepting gift cards. Gift cards on existing orders "
+"are still charged and can be refunded, which does not happen when you "
+"deactivate the plugin."
+msgstr ""
+
+#. translators: 1: gift card code, masked, 2: amount, 3: transaction ID
+#: inc/Reservation.php
+#, php-format
+msgid ""
+"This order was paid while the plugin was not active, and gift card %1$s "
+"could not be charged for %2$s (%3$s). Check the gift card in Gifty."
+msgstr ""
+
+#: inc/OrderTasks.php
+msgid ""
+"This order was paid while the plugin was not active, and its total was "
+"calculated without the gift card in that time. The gift card is not charged, "
+"because the customer may have paid the complete amount. Did the customer "
+"only pay the rest? Then put the order on hold and change it back to charge "
+"the gift card."
 msgstr ""
